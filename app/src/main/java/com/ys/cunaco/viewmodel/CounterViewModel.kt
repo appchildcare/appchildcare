@@ -150,6 +150,7 @@ class CounterViewModel @Inject constructor(
         if (selectedBaby != null) {
             val napData = hashMapOf(
                 "time" to formattedTime,
+                "seconds" to counterSeconds,
                 "timestamp" to timestamp
             )
 

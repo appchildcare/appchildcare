@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.ys.cunaco.repository.BabyPreferencesRepository
@@ -21,15 +22,10 @@ import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
-//class SleepReportViewModel {
-//}
-
-
 @HiltViewModel
 class SleepReportViewModel @Inject constructor(
     private val preferencesRepository: BabyPreferencesRepository
 ) : ViewModel() {
-    private val firestore = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 
     private val _napEntries = MutableStateFlow<List<DayNapEntry>>(emptyList())
@@ -112,12 +108,11 @@ class SleepReportViewModel @Inject constructor(
                         dayName = day,
                         naps = docs.map { doc ->
                             val ts = doc.getTimestamp("timestamp")?.toDate()
-                            val timeParts = doc.getString("time")?.split(":") ?: listOf("0", "0")
-                            val durationMinutes = timeParts[0].toInt() * 60 + timeParts[1].toInt()
-                            val durationHours = durationMinutes / 60f
+                            val durationHours = getDurationSeconds(doc) / 3600f
 
                             val startHour = ts?.let {
-                                val cal = Calendar.getInstance().apply { time = it }
+                                val startMillis = it.time - getDurationSeconds(doc) * 1000L
+                                val cal = Calendar.getInstance().apply { timeInMillis = startMillis }
                                 cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60f
                             } ?: 0f
 
@@ -166,6 +161,21 @@ class SleepReportViewModel @Inject constructor(
         Log.d("UpdateSleepWeekDays", "Final updated week days:")
         updatedWeekDays.forEach { day ->
             Log.d("UpdateSleepWeekDays", "${day.name}: naps=${day.napCount}, selected=${day.isSelected}")
+        }
+    }
+
+    private fun getDurationSeconds(doc: DocumentSnapshot): Int {
+        // Registros nuevos
+        doc.getLong("seconds")?.let { return it.toInt() }
+
+        // Registros antiguos: "mm:ss" o "HH:mm:ss"
+        val parts = doc.getString("time")?.split(":")?.mapNotNull { it.toIntOrNull() }
+            ?: return 0
+        return when (parts.size) {
+            3 -> parts[0] * 3600 + parts[1] * 60 + parts[2]
+            2 -> parts[0] * 60 + parts[1]
+            1 -> parts[0]
+            else -> 0
         }
     }
 }
