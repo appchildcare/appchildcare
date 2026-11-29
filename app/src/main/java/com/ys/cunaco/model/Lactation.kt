@@ -18,7 +18,8 @@ data class Lactation(
     val startHourFraction: Float,  // e.g., 14.5 for 2:30 PM
     val durationHours: Float,      // Duration in minutes (despite the name)
     val lactancyType: String? = null, // "natural" or "formula"
-    val breast: String? = null     // "left", "right", or "both" (if applicable)
+    val breast: String? = null,     // "left", "right", or "both" (if applicable)
+    val minutesSincePrevious: Int? = null
 )
 
 data class LactationWeekDay(

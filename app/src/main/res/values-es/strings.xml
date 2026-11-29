@@ -416,4 +416,6 @@
     <string name="counter_notification_time">Tiempo: %1$s</string>
     <string name="counter_notification_start">Iniciar</string>
     <string name="counter_notification_stop">Detener</string>
+
+    <string name="lactation_time_since_last">Tiempo desde última toma • %1$s</string>
 </resources>

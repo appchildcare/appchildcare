@@ -421,4 +421,8 @@
     <string name="counter_notification_time">Time: %1$s</string>
     <string name="counter_notification_start">Start</string>
     <string name="counter_notification_stop">Stop</string>
+
+    <string name="lactation_time_since_last">Time since last feeding • %1$s</string>
+    <string name="duration_hours_minutes" translatable="false">%1$dh %2$dmin</string>
+    <string name="duration_minutes" translatable="false">%1$dmin</string>
 </resources>

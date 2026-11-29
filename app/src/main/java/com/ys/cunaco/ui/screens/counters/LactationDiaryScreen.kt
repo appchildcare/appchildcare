@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -22,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.ys.cunaco.model.Lactation
 import com.ys.cunaco.model.LactationWeekDay
+import com.ys.cunaco.R
 import com.ys.cunaco.ui.components.PhdLayoutMenu
 import com.ys.cunaco.viewmodel.LactancyDiaryViewModel
 import java.text.SimpleDateFormat
@@ -247,7 +249,7 @@ fun LactancyRecordCard(
     darkGreen: Color
 ) {
     val startTime = formatHourFraction(entry.startHourFraction)
-    val endTime = formatHourFraction(entry.startHourFraction + (entry.durationHours / 60f))
+    val endTime = formatHourFraction(entry.startHourFraction + entry.durationHours)
     val durationFormatted = formatLactancyDuration(entry.durationHours)
 
     // Get lactation type info
@@ -352,17 +354,27 @@ fun LactancyRecordCard(
                 }
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "⏰ Tiempo desde última toma • 2h 30min",
-                    color = Color.Gray,
-                    fontSize = 10.sp
-                )
+            entry.minutesSincePrevious?.let { minutes ->
+                val h = minutes / 60
+                val m = minutes % 60
+                val formatted = if (h > 0) {
+                    stringResource(R.string.duration_hours_minutes, h, m)
+                } else {
+                    stringResource(R.string.duration_minutes, m)
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.lactation_time_since_last, formatted),
+                        color = Color.Gray,
+                        fontSize = 10.sp
+                    )
+                }
             }
         }
     }

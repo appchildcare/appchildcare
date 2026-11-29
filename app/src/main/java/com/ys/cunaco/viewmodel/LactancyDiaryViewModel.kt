@@ -108,6 +108,21 @@ class LactancyDiaryViewModel @Inject constructor(
                 .orderBy("timestamp", Query.Direction.DESCENDING)
                 .get()
                 .addOnSuccessListener { result ->
+                    val gapByDocId = mutableMapOf<String, Int?>()
+                    var prevEndMillis: Long? = null
+
+                    result.documents
+                        .sortedBy { it.getTimestamp("timestamp")?.toDate()?.time ?: 0L }
+                        .forEach { doc ->
+                            val endMillis = doc.getTimestamp("timestamp")?.toDate()?.time ?: return@forEach
+                            val startMillis = endMillis - getDurationSeconds(doc) * 1000L
+
+                            gapByDocId[doc.id] = prevEndMillis?.let {
+                                ((startMillis - it) / 60000L).toInt().coerceAtLeast(0)
+                            }
+                            prevEndMillis = endMillis
+                        }
+
                     val groupedByDay = result.documents.groupBy {
                         val ts = it.getTimestamp("timestamp")?.toDate()
                         SimpleDateFormat("EEEE dd, yyyy", Locale("es")).format(ts ?: Date())
@@ -131,7 +146,8 @@ class LactancyDiaryViewModel @Inject constructor(
                                 Lactation(
                                     startHourFraction = startHour,
                                     durationHours = durationSeconds / 3600f,
-                                    lactancyType = doc.getString("lactancy_type")
+                                    lactancyType = doc.getString("lactancy_type"),
+                                    minutesSincePrevious = gapByDocId[doc.id]
                                 )
                             }
                         )
