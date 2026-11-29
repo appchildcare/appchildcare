@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.ys.cunaco.model.Lactation
@@ -94,17 +95,15 @@ class LactancyDiaryViewModel @Inject constructor(
         _weekDays.value = weekDaysList
     }
 
-    fun fetchLactancyData(babyId: String?) {
+    fun fetchLactancyData() {
         val db = FirebaseFirestore.getInstance()
         val userId = auth.currentUser?.uid ?: return
-
-        if (babyId != null) {
-            val selectedBaby = selectedBaby.value
+        val selectedBaby = selectedBaby.value ?: return
 
             db.collection("users")
                 .document(userId)
                 .collection("babies")
-                .document(selectedBaby.toString())
+                .document(selectedBaby)
                 .collection("lactation_counter_time")
                 .orderBy("timestamp", Query.Direction.DESCENDING)
                 .get()
@@ -119,16 +118,19 @@ class LactancyDiaryViewModel @Inject constructor(
                             dayName = day,
                             items = docs.map { doc ->
                                 val ts = doc.getTimestamp("timestamp")?.toDate()
-                                val timeParts = doc.getString("time")?.split(":") ?: listOf("0", "0")
-                                val durationSec = timeParts[0].toInt() * 60 + timeParts[1].toInt()
+                                val durationSeconds = getDurationSeconds(doc)
+
+                                // El timestamp es la hora en que se DETUVO el contador; restamos la duración para obtener el inicio
                                 val startHour = ts?.let {
-                                    val cal = Calendar.getInstance().apply { time = it }
+                                    val cal = Calendar.getInstance().apply {
+                                        timeInMillis = it.time - durationSeconds * 1000L
+                                    }
                                     cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60f
                                 } ?: 0f
 
                                 Lactation(
                                     startHourFraction = startHour,
-                                    durationHours = durationSec / 60f,
+                                    durationHours = durationSeconds / 3600f,
                                     lactancyType = doc.getString("lactancy_type")
                                 )
                             }
@@ -137,7 +139,6 @@ class LactancyDiaryViewModel @Inject constructor(
                     updateWeekDaysWithData(dayEntries)
                     _lactationEntries.value = dayEntries
                 }
-        }
     }
 
     private fun updateWeekDaysWithData(entries: List<LactationEntry>) {
@@ -163,5 +164,20 @@ class LactancyDiaryViewModel @Inject constructor(
         }
 
         _weekDays.value = updatedWeekDays
+    }
+
+    private fun getDurationSeconds(doc: DocumentSnapshot): Int {
+        // Registros nuevos
+        doc.getLong("seconds")?.let { return it.toInt() }
+
+        // Registros antiguos: "mm:ss" o "HH:mm:ss"
+        val parts = doc.getString("time")?.split(":")?.mapNotNull { it.toIntOrNull() }
+            ?: return 0
+        return when (parts.size) {
+            3 -> parts[0] * 3600 + parts[1] * 60 + parts[2]
+            2 -> parts[0] * 60 + parts[1]
+            1 -> parts[0]
+            else -> 0
+        }
     }
 }

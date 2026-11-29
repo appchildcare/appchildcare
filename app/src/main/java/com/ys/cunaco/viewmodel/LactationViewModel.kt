@@ -162,6 +162,7 @@ class LactationViewModel @Inject constructor(
 
             val lactationData = hashMapOf(
                 "time" to formattedTime,
+                "seconds" to counterSeconds,
                 "timestamp" to timestamp,
                 "lactancy_type" to lactationType
             )

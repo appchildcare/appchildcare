@@ -39,9 +39,7 @@ fun LactationDiaryScreen(
     val weekDays by viewModel.weekDays.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
-        if (babyId != null) {
-            viewModel.fetchLactancyData(babyId)
-        }
+        viewModel.fetchLactancyData()
     }
 
     PhdLayoutMenu(
