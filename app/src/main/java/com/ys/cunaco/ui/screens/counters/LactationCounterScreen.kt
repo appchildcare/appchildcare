@@ -18,6 +18,7 @@ import java.util.Locale
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.ys.cunaco.R
+import com.ys.cunaco.model.CounterType
 import com.ys.cunaco.navigation.NavRoutes
 import com.ys.cunaco.ui.components.PhdLayoutMenu
 import com.ys.cunaco.ui.theme.primaryYellow
@@ -38,7 +39,7 @@ fun LactationCounterScreen(babyId: String?, navController: NavController,
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            LactationComponent(babyId, navController, viewModel)
+            LactationComponent(babyId, CounterType.BREASTFEEDING, navController, viewModel)
         }
     }
 }
@@ -46,7 +47,10 @@ fun LactationCounterScreen(babyId: String?, navController: NavController,
 @OptIn(ExperimentalMaterial3Api::class)
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun LactationComponent(babyId: String?, navController: NavController, viewModel: LactationViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
+fun LactationComponent(babyId: String?,
+                       type: CounterType,
+                       navController: NavController,
+                       viewModel: LactationViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
     val counter by viewModel.counter.collectAsState()
     val isRunning by viewModel.isRunning.collectAsState()
     val selectedLactationType by viewModel.selectedLactationType.collectAsState()
@@ -141,7 +145,7 @@ fun LactationComponent(babyId: String?, navController: NavController, viewModel:
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Button(
-                onClick = { viewModel.startCounter() },
+                onClick = { viewModel.startCounter(type) },
                 enabled = !isRunning,
                 modifier = Modifier
                     .weight(1f)

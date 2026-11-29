@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.ys.cunaco.model.CounterType
 import com.ys.cunaco.repository.BabyPreferencesRepository
 import com.ys.cunaco.services.CounterService
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -92,16 +93,14 @@ class LactationViewModel @Inject constructor(
     fun setLactationType(type: String) {
         _selectedLactationType.value = type
         sharedPreferences.edit().putString("selected_lactation_type", type).apply()
-        Log.d("LactationViewModel", "Lactation type set to: $type")
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    fun startCounter() {
-        Log.d("LactationViewModel", "Starting counter service")
-
+    fun startCounter(type: CounterType) {
         try {
             val intent = Intent(context, CounterService::class.java).apply {
                 action = "START"
+                putExtra(CounterService.EXTRA_COUNTER_TYPE, type.name)
             }
             context.startForegroundService(intent)
 

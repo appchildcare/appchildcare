@@ -6,11 +6,10 @@ import android.os.*
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.ys.cunaco.R
+import com.ys.cunaco.model.CounterType
 import com.ys.cunaco.ui.main.MainActivity
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 
 class CounterService : Service() {
 
@@ -21,38 +20,42 @@ class CounterService : Service() {
 
     // SharedFlow to emit counter updates in real time
     private val _counterFlow = MutableSharedFlow<Int>(replay = 1)
-    val counterFlow: SharedFlow<Int> = _counterFlow.asSharedFlow()
+    private var counterType = CounterType.SLEEP
 
     companion object {
         private const val NOTIFICATION_ID = 1
         private const val CHANNEL_ID = "counter_channel"
+        const val EXTRA_COUNTER_TYPE = "counter_type"
     }
 
     override fun onCreate() {
         super.onCreate()
-        Log.d("CounterService", "Service onCreate")
         sharedPreferences = getSharedPreferences("counter_prefs", Context.MODE_PRIVATE)
         counter = sharedPreferences.getInt("counter", 0)
+
+        // Restaurar el tipo (por si el sistema reinicia el servicio con START_STICKY y el intent es null)
+        sharedPreferences.getString(EXTRA_COUNTER_TYPE, null)?.let { saved ->
+            counterType = runCatching { CounterType.valueOf(saved) }.getOrDefault(CounterType.SLEEP)
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        Log.d("CounterService", "onStartCommand with action: ${intent?.action}")
+        intent?.getStringExtra(EXTRA_COUNTER_TYPE)?.let { name ->
+            counterType = runCatching { CounterType.valueOf(name) }.getOrDefault(CounterType.SLEEP)
+            sharedPreferences.edit().putString(EXTRA_COUNTER_TYPE, counterType.name).apply()
+        }
 
         when (intent?.action) {
             "START" -> {
                 startCounter()
                 startForeground(NOTIFICATION_ID, createNotification())
             }
-            "STOP" -> {
-                stopCounter()
-            }
+            "STOP" -> stopCounter()
         }
         return START_STICKY
     }
 
     private fun startCounter() {
-        Log.d("CounterService", "Starting counter")
-
         // Cancel any existing job
         job?.cancel()
 
@@ -73,18 +76,14 @@ class CounterService : Service() {
                     withContext(Dispatchers.Main) {
                         updateNotification()
                     }
-
-                    Log.d("CounterService", "Counter: $counter")
                 }
             } catch (e: CancellationException) {
-                Log.d("CounterService", "Counter job cancelled")
                 throw e
             }
         }
     }
 
     private fun stopCounter() {
-        Log.d("CounterService", "Stopping counter")
         job?.cancel()
         job = null
         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -106,7 +105,9 @@ class CounterService : Service() {
         val playIntent = PendingIntent.getService(
             this,
             0,
-            Intent(this, CounterService::class.java).setAction("START"),
+            Intent(this, CounterService::class.java)
+                .setAction("START")
+                .putExtra(EXTRA_COUNTER_TYPE, counterType.name),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
@@ -118,8 +119,8 @@ class CounterService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Contador de sueño")
-            .setContentText("Tiempo: ${formatTime(counter)}")
+            .setContentTitle(getString(counterType.titleRes))
+            .setContentText(getString(R.string.counter_notification_time, formatTime(counter)))
             .setSmallIcon(R.drawable.ic_counter) // Make sure this icon exists
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
@@ -152,7 +153,6 @@ class CounterService : Service() {
     }
 
     override fun onDestroy() {
-        Log.d("CounterService", "Service onDestroy")
         job?.cancel()
         serviceScope.cancel()
         super.onDestroy()

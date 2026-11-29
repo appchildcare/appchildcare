@@ -415,4 +415,10 @@
     <string name="pediatric_visit_head_circumference_label">Head Circumference (cm):</string>
     <string name="pediatric_visit_next_visit_label">Next Visit:</string>
     <string name="pediatric_visit_edit_title">Edit Visit</string>
+
+    <string name="counter_notification_title_sleep">Sleep counter</string>
+    <string name="counter_notification_title_breastfeeding">Breastfeeding counter</string>
+    <string name="counter_notification_time">Time: %1$s</string>
+    <string name="counter_notification_start">Start</string>
+    <string name="counter_notification_stop">Stop</string>
 </resources>

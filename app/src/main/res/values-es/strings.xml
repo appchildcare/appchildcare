@@ -410,4 +410,10 @@
     <string name="pediatric_visit_head_circumference_label">Perímetro cefálico (cm):</string>
     <string name="pediatric_visit_next_visit_label">Próxima visita:</string>
     <string name="pediatric_visit_edit_title">Editar visita</string>
+
+    <string name="counter_notification_title_sleep">Contador de sueño</string>
+    <string name="counter_notification_title_breastfeeding">Contador de lactancia</string>
+    <string name="counter_notification_time">Tiempo: %1$s</string>
+    <string name="counter_notification_start">Iniciar</string>
+    <string name="counter_notification_stop">Detener</string>
 </resources>
