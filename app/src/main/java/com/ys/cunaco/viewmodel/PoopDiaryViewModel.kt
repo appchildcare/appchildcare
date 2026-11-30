@@ -36,6 +36,11 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.TextStyle
 import java.util.*
 import javax.inject.Inject
 
@@ -169,73 +174,35 @@ class PoopDiaryViewModel @Inject constructor(
         _poopEntries.value = dayEntries
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun generateCurrentWeek() {
-        val calendar = Calendar.getInstance()
-        val today = Calendar.getInstance()
+        val today = LocalDate.now()
+        val monday = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        val locale = Locale.getDefault()
 
-        // Set to Monday of current week
-        calendar.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
-
-        val weekDaysList = mutableListOf<WeekDay>()
-
-        repeat(7) { dayIndex ->
-            val dayName = dayNameFormatter.format(calendar.time)
-                .replaceFirstChar { it.uppercase() }
-
-            val isToday = calendar.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR) &&
-                    calendar.get(Calendar.YEAR) == today.get(Calendar.YEAR)
-
-            weekDaysList.add(
-                WeekDay(
-                    name = dayName,
-                    isSelected = isToday,
-                    poopCount = 0 // Will be updated when data is fetched
-                )
+        _weekDays.value = (0..6).map { i ->
+            val date = monday.plusDays(i.toLong())
+            WeekDay(
+                name = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
+                    .removeSuffix(".")
+                    .replaceFirstChar { it.titlecase(locale) } + " " + date.dayOfMonth,
+                date = date,
+                isSelected = date == today,
+                poopCount = 0
             )
-
-            if (isToday) {
-                _selectedDate.value = calendar.clone() as Calendar
-            }
-
-            calendar.add(Calendar.DAY_OF_MONTH, 1)
         }
-
-        _weekDays.value = weekDaysList
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun updateWeekDaysWithData(poopRecords: List<PoopRecord>) {
-        val poopCountsByDay = poopRecords.groupBy { poopRecord ->
-            val calendar = Calendar.getInstance()
-            calendar.timeInMillis = poopRecord.timestamp
-            calendar.get(Calendar.DAY_OF_YEAR)
-        }.mapValues { it.value.size }
+        val zone = ZoneId.systemDefault()
+        val countsByDate = poopRecords
+            .groupBy { Instant.ofEpochMilli(it.timestamp).atZone(zone).toLocalDate() }
+            .mapValues { it.value.size }
 
-        val updatedWeekDays = _weekDays.value.map { weekDay ->
-            val calendar = Calendar.getInstance()
-            calendar.timeInMillis = _selectedDate.value.timeInMillis
-
-            // Find the calendar day for this weekDay
-            val weekCalendar = Calendar.getInstance()
-            weekCalendar.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
-
-            repeat(7) { dayIndex ->
-                val dayName = dayNameFormatter.format(weekCalendar.time)
-                    .replaceFirstChar { it.uppercase() }
-
-                if (dayName == weekDay.name) {
-                    val dayOfYear = weekCalendar.get(Calendar.DAY_OF_YEAR)
-                    val poopCount = poopCountsByDay[dayOfYear] ?: 0
-
-                    return@map weekDay.copy(poopCount = poopCount)
-                }
-
-                weekCalendar.add(Calendar.DAY_OF_MONTH, 1)
-            }
-
-            weekDay
+        _weekDays.value = _weekDays.value.map { day ->
+            day.copy(poopCount = countsByDate[day.date] ?: 0)
         }
-
-        _weekDays.value = updatedWeekDays
     }
 
     fun selectDate(calendar: Calendar) {
