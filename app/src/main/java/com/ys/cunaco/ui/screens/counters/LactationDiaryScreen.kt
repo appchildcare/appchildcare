@@ -1,5 +1,7 @@
 package com.ys.cunaco.ui.screens.counters
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -17,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -31,6 +34,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun LactationDiaryScreen(
     babyId: String?,
@@ -103,10 +107,12 @@ fun LactancyHeaderSection(
     weekDays: List<LactationWeekDay> = emptyList()
 
 ) {
-    val selectedDate = remember {
+    val locale = LocalConfiguration.current.locales[0]
+
+    val selectedDate = remember(locale) {
         val calendar = Calendar.getInstance()
-        val dayName = SimpleDateFormat("EEEE", Locale("es")).format(calendar.time)
-            .replaceFirstChar { it.uppercase() }
+        val dayName = SimpleDateFormat("EEEE", locale).format(calendar.time)
+            .replaceFirstChar { it.titlecase(locale) }
         val dayNumber = calendar.get(Calendar.DAY_OF_MONTH)
         "$dayName $dayNumber"
     }

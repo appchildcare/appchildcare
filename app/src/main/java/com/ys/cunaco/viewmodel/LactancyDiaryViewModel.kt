@@ -1,6 +1,8 @@
 package com.ys.cunaco.viewmodel
 
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
@@ -17,11 +19,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.time.ZoneId
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
+@RequiresApi(Build.VERSION_CODES.O)
 @HiltViewModel
 class LactancyDiaryViewModel @Inject constructor(
     private val preferencesRepository: BabyPreferencesRepository
@@ -37,7 +41,7 @@ class LactancyDiaryViewModel @Inject constructor(
 
     private val spanishLocale = Locale("es", "ES")
     private val dateFormatter = SimpleDateFormat("dd/MM/yyyy", spanishLocale)
-    private val dayNameFormatter = SimpleDateFormat("EEEE dd", spanishLocale)
+    private val dayNameFormatter get() = SimpleDateFormat("EEE dd", Locale.getDefault())
 
     private val _selectedBaby = MutableStateFlow<String?>(null)
     val selectedBaby: StateFlow<String?> = _selectedBaby.asStateFlow()
@@ -61,6 +65,7 @@ class LactancyDiaryViewModel @Inject constructor(
     }
 
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun generateCurrentWeek() {
         val calendar = Calendar.getInstance()
         val today = Calendar.getInstance()
@@ -77,11 +82,15 @@ class LactancyDiaryViewModel @Inject constructor(
             val isToday = calendar.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR) &&
                     calendar.get(Calendar.YEAR) == today.get(Calendar.YEAR)
 
+            val locale = Locale.getDefault()
+            val formatter = SimpleDateFormat("EEE dd", locale)
+
             weekDaysList.add(
                 LactationWeekDay(
-                    name = dayName,
+                    name = formatter.format(calendar.time).replaceFirstChar { it.titlecase(locale) },
+                    date = calendar.toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
                     isSelected = isToday,
-                    lactationCount = 0 // Will be updated when data is fetched
+                    lactationCount = 0
                 )
             )
 
@@ -95,6 +104,7 @@ class LactancyDiaryViewModel @Inject constructor(
         _weekDays.value = weekDaysList
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun fetchLactancyData() {
         val db = FirebaseFirestore.getInstance()
         val userId = auth.currentUser?.uid ?: return
@@ -123,14 +133,20 @@ class LactancyDiaryViewModel @Inject constructor(
                             prevEndMillis = endMillis
                         }
 
+                    val locale = Locale.getDefault()
+                    val zone = ZoneId.systemDefault()
+                    val dayFormatter = SimpleDateFormat("EEEE dd, yyyy", locale)
+
                     val groupedByDay = result.documents.groupBy {
-                        val ts = it.getTimestamp("timestamp")?.toDate()
-                        SimpleDateFormat("EEEE dd, yyyy", Locale("es")).format(ts ?: Date())
+                        (it.getTimestamp("timestamp")?.toDate() ?: Date())
+                            .toInstant().atZone(zone).toLocalDate()
                     }
 
-                    val dayEntries = groupedByDay.map { (day, docs) ->
+
+                    val dayEntries = groupedByDay.map { (date, docs) ->
                         LactationEntry(
-                            dayName = day,
+                            dayName = dayFormatter.format(Date.from(date.atStartOfDay(zone).toInstant())),
+                            date = date,
                             items = docs.map { doc ->
                                 val ts = doc.getTimestamp("timestamp")?.toDate()
                                 val durationSeconds = getDurationSeconds(doc)
