@@ -1,5 +1,6 @@
 package com.ys.cunaco.ui.screens.counters
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -45,7 +46,7 @@ fun LactationDiaryScreen(
     }
 
     PhdLayoutMenu(
-        title = "Reporte de lactancia",
+        title = stringResource(R.string.lactation_report_title),
         navController = navController,
         openDrawer = openDrawer
     ) {
@@ -147,7 +148,7 @@ fun LactancyHeaderSection(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Fecha actual",
+                        text = stringResource(R.string.lactation_report_current_date),
                         color = Color.White,
                         fontSize = 12.sp
                     )
@@ -202,7 +203,7 @@ fun LactancyWeekCalendar(
 
                     if (day.lactationCount == 0) {
                         Text(
-                            text = "Sin registros",
+                            text = stringResource(R.string.lactation_report_no_records),
                             color = Color.Gray,
                             fontSize = 10.sp,
                             fontStyle = FontStyle.Italic
@@ -254,6 +255,7 @@ fun LactancyRecordCard(
 
     // Get lactation type info
     val lactationType = getLactationTypeInfo(entry.lactancyType ?: "natural")
+    val lactationName = stringResource(lactationType.displayNameRes)
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -282,7 +284,7 @@ fun LactancyRecordCard(
                     )
 
                     Text(
-                        text = lactationType.displayName,
+                        text = lactationName,
                         color = lactationType.color,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold
@@ -318,7 +320,7 @@ fun LactancyRecordCard(
                     modifier = Modifier.padding(bottom = 8.dp)
                 ) {
                     Text(
-                        text = lactationType.displayName,
+                        text = lactationName,
                         color = lactationType.color,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium,
@@ -332,7 +334,7 @@ fun LactancyRecordCard(
                 horizontalAlignment = Alignment.End
             ) {
                 Text(
-                    text = "Ha tomando leche de",
+                    text = stringResource(R.string.lactation_report_doses),
                     color = Color(0xFFE91E63),
                     fontSize = 12.sp
                 )
@@ -382,7 +384,7 @@ fun LactancyRecordCard(
 
 // Data class to hold lactation type display information
 data class LactationTypeInfo(
-    val displayName: String,
+    @StringRes val displayNameRes: Int,
     val emoji: String,
     val color: Color
 )
@@ -390,30 +392,16 @@ data class LactationTypeInfo(
 // Helper function to get lactation type display info
 fun getLactationTypeInfo(lactancyType: String): LactationTypeInfo {
     return when (lactancyType.lowercase()) {
-        "natural" -> LactationTypeInfo(
-            displayName = "Leche materna",
-            emoji = "🤱",
-            color = Color(0xFF4CAF50) // Green for natural
-        )
         "formula" -> LactationTypeInfo(
-            displayName = "Leche de fórmula",
+            displayNameRes = R.string.lactation_type_formula,
             emoji = "🍼",
-            color = Color(0xFF2196F3) // Blue for formula
+            color = Color(0xFF2196F3)
         )
-        else -> LactationTypeInfo(
-            displayName = "Leche materna",
+        else -> LactationTypeInfo(   // "materna" y registros antiguos ("natural")
+            displayNameRes = R.string.lactation_type_breast_milk,
             emoji = "🤱",
             color = Color(0xFF4CAF50)
         )
-    }
-}
-
-fun getBreastText(breast: String): String {
-    return when (breast.lowercase()) {
-        "left" -> "Izquierdo"
-        "right" -> "Derecho"
-        "both" -> "Ambos"
-        else -> "Ambos"
     }
 }
 

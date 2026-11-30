@@ -199,6 +199,10 @@
     <string name="sleep_counter_view_reports">View reports</string>
 
     <!-- Lactation counter screen -->
+    <string name="lactation_report_doses">Milk taken from</string>
+    <string name="lactation_report_title">Lactation report</string>
+    <string name="lactation_report_current_date">Current Date</string>
+    <string name="lactation_report_no_records">No records</string>
     <string name="lactation_counter_title">Breastfeeding</string>
     <string name="lactation_counter_image_description">Breastfeeding illustration</string>
     <string name="lactation_type_label">Feeding type</string>

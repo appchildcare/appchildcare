@@ -194,6 +194,10 @@
     <string name="sleep_counter_view_reports">Ver Reportes</string>
 
     <!-- Lactation counter screen -->
+    <string name="lactation_report_doses">Ha tomando leche de</string>
+    <string name="lactation_report_title">Reporte de lactancia</string>
+    <string name="lactation_report_current_date">Fecha actual</string>
+    <string name="lactation_report_no_records">Sin registros</string>
     <string name="lactation_counter_title">Lactancia</string>
     <string name="lactation_counter_image_description">Ilustración de lactancia</string>
     <string name="lactation_type_label">Tipo de Lactancia</string>

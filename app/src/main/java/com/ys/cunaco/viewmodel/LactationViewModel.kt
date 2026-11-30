@@ -149,9 +149,8 @@ class LactationViewModel @Inject constructor(
 
         // Convert lactation type to the required format
         val lactationType = when (_selectedLactationType.value) {
-            "Leche materna" -> "materna"
             "Leche de fórmula" -> "formula"
-            else -> "natural" // default fallback
+            else -> "materna"
         }
 
         val userId = auth.currentUser?.uid ?: return

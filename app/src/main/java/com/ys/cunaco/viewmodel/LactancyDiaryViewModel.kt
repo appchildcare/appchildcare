@@ -100,7 +100,7 @@ class LactancyDiaryViewModel @Inject constructor(
         val userId = auth.currentUser?.uid ?: return
         val selectedBaby = selectedBaby.value ?: return
 
-            db.collection("users")
+        db.collection("users")
                 .document(userId)
                 .collection("babies")
                 .document(selectedBaby)
