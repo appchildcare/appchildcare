@@ -422,4 +422,9 @@
     <string name="counter_notification_stop">Detener</string>
 
     <string name="lactation_time_since_last">Tiempo desde última toma • %1$s</string>
+
+    <string name="counter_action_start">Iniciar</string>
+    <string name="counter_action_stop">Detener</string>
+    <string name="counter_time_minutes_seconds">%1$dm %2$ds</string>
+    <string name="counter_time_seconds">%1$ds</string>
 </resources>

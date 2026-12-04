@@ -127,8 +127,8 @@ class CounterService : Service() {
             .setOngoing(true) // Keeps the notification persistent
             .setSilent(true) // Remove notification sound
             .setContentIntent(openAppPendingIntent)
-            .addAction(R.drawable.ic_play, "Iniciar", playIntent) // Play button
-            .addAction(R.drawable.ic_stop, "Detener", stopIntent) // Stop button
+            .addAction(R.drawable.ic_play, getString(R.string.counter_action_start), playIntent)
+            .addAction(R.drawable.ic_stop, getString(R.string.counter_action_stop), stopIntent)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .build()
     }
@@ -137,9 +137,9 @@ class CounterService : Service() {
         val minutes = seconds / 60
         val remainingSeconds = seconds % 60
         return if (minutes > 0) {
-            "${minutes}m ${remainingSeconds}s"
+            getString(R.string.counter_time_minutes_seconds, minutes, remainingSeconds)
         } else {
-            "${seconds}s"
+            getString(R.string.counter_time_seconds, seconds)
         }
     }
 
