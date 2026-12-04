@@ -5,14 +5,14 @@
     <string name="sign_out_title">¿Cerrar sesión?</string>
     <string name="sign_out_description">Estás a punto de cerrar sesión. ¿Deseas continuar?</string>
     <string name="cancel">Cancelar</string>
-    <string name="head_circumference_label">Perímetro cefálico</string>
+    <string name="head_circumference_label">Perímetro\ncefálico</string>
     <string name="head_circumference_description">Seguimiento del crecimiento del perímetro cefálico</string>
     <string name="weight_label">Peso</string>
     <string name="weight_description">Seguimiento del peso del bebé</string>
-    <string name="growth_milestones_description">Signos de alerta</string>
+    <string name="growth_milestones_description">Signos de\nalerta</string>
     <string name="height_label">Altura</string>
     <string name="height_description">Seguimiento de la altura del bebé</string>
-    <string name="pediatrician_visit_label">Visitas al pediatra</string>
+    <string name="pediatrician_visit_label">Visitas al\npediatra</string>
     <string name="baby_selector_label">Seleccionar bebé</string>
     <plurals name="baby_selector_years">
         <item quantity="one">%d año</item>
