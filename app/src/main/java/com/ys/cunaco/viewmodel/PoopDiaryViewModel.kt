@@ -100,12 +100,10 @@ class PoopDiaryViewModel @Inject constructor(
             _errorMessage.value = null
 
             try {
-                val calendar = Calendar.getInstance()
-                calendar.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
-                val startOfWeek = calendar.timeInMillis
-
-                calendar.add(Calendar.DAY_OF_WEEK, 6)
-                val endOfWeek = calendar.timeInMillis
+                val zone = ZoneId.systemDefault()
+                val monday = LocalDate.now(zone).with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                val startOfWeek = monday.atStartOfDay(zone).toInstant().toEpochMilli()
+                val endOfWeek = monday.plusDays(7).atStartOfDay(zone).toInstant().toEpochMilli() - 1
 
                 val userId = firebaseAuth.currentUser?.uid
 
