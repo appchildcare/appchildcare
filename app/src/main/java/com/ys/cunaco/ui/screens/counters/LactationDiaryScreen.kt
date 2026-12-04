@@ -31,6 +31,7 @@ import com.ys.cunaco.R
 import com.ys.cunaco.ui.components.PhdLayoutMenu
 import com.ys.cunaco.viewmodel.LactancyDiaryViewModel
 import java.text.SimpleDateFormat
+import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import kotlin.math.roundToInt
 
@@ -101,6 +102,7 @@ fun LactationDiaryScreen(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun LactancyHeaderSection(
     lightGreen: Color,
@@ -170,6 +172,7 @@ fun LactancyHeaderSection(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun LactancyWeekCalendar(
     weekDays: List<LactationWeekDay> = emptyList()
@@ -177,6 +180,9 @@ fun LactancyWeekCalendar(
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        val locale = LocalConfiguration.current.locales[0]
+        val formatter = remember(locale) { DateTimeFormatter.ofPattern("EEE dd", locale) }
+
         weekDays.forEach { day ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -184,7 +190,7 @@ fun LactancyWeekCalendar(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = day.name,
+                    text = day.date.format(formatter).replaceFirstChar { it.titlecase(locale) },
                     color = if (day.isSelected) Color(0xFF5D4037) else Color.Gray,
                     fontSize = 12.sp,
                     fontWeight = if (day.isSelected) FontWeight.SemiBold else FontWeight.Normal,

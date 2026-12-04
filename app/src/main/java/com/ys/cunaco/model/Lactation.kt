@@ -25,7 +25,7 @@ data class Lactation(
 )
 
 data class LactationWeekDay(
-    val name: String,
+//    val name: String,
     val date: LocalDate,
     val isSelected: Boolean = false,
     val lactationCount: Int = 0

@@ -71,16 +71,12 @@ class LactancyDiaryViewModel @Inject constructor(
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun generateCurrentWeek() {
-        val zone = ZoneId.systemDefault()
-        val locale = Locale.getDefault()
-        val today = LocalDate.now(zone)
+        val today = LocalDate.now(ZoneId.systemDefault())
         val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-        val formatter = DateTimeFormatter.ofPattern("EEE dd", locale)
 
         _weekDays.value = (0L..6L).map { offset ->
             val date = monday.plusDays(offset)
             LactationWeekDay(
-                name = date.format(formatter).replaceFirstChar { it.titlecase(locale) },
                 date = date,
                 isSelected = date == today,
                 lactationCount = 0
