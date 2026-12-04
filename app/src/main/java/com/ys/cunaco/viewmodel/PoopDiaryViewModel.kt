@@ -40,10 +40,13 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
+import java.time.temporal.TemporalAdjusters
 import java.util.*
 import javax.inject.Inject
 
+@RequiresApi(Build.VERSION_CODES.O)
 @HiltViewModel
 class PoopDiaryViewModel @Inject constructor(
     private val preferencesRepository: BabyPreferencesRepository
@@ -149,47 +152,26 @@ class PoopDiaryViewModel @Inject constructor(
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun processPoopData(poopRecords: List<PoopRecord>) {
-        val groupedByDay = poopRecords.groupBy { poopRecord ->
-            val calendar = Calendar.getInstance()
-            calendar.timeInMillis = poopRecord.timestamp
-            dateFormatter.format(calendar.time)
-        }
+        val zone = ZoneId.systemDefault()
 
-        val dayEntries = groupedByDay.map { (dateString, records) ->
-            val calendar = Calendar.getInstance()
-            calendar.timeInMillis = records.first().timestamp
-            val dayName = dayNameFormatter.format(calendar.time)
-                .replaceFirstChar { it.uppercase() }
-
-            DayPoopEntry(
-                dayName = dayName,
-                poops = records.sortedBy { it.timestamp }
-            )
-        }.sortedByDescending { entry ->
-            // Sort by the timestamp of the first poop record in each day
-            entry.poops.firstOrNull()?.timestamp ?: 0L
-        }
-
-        _poopEntries.value = dayEntries
+        _poopEntries.value = poopRecords
+            .groupBy { Instant.ofEpochMilli(it.timestamp).atZone(zone).toLocalDate() }
+            .map { (date, records) ->
+                DayPoopEntry(date = date, poops = records.sortedBy { it.timestamp })
+            }
+            .sortedByDescending { it.date }
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun generateCurrentWeek() {
         val today = LocalDate.now()
-        val monday = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-        val locale = Locale.getDefault()
+        val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 
-        _weekDays.value = (0..6).map { i ->
-            val date = monday.plusDays(i.toLong())
-            WeekDay(
-                name = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
-                    .removeSuffix(".")
-                    .replaceFirstChar { it.titlecase(locale) } + " " + date.dayOfMonth,
-                date = date,
-                isSelected = date == today,
-                poopCount = 0
-            )
+        _weekDays.value = (0L..6L).map { offset ->
+            val date = monday.plusDays(offset)
+            WeekDay(date = date, isSelected = date == today, poopCount = 0)
         }
     }
 
@@ -207,15 +189,9 @@ class PoopDiaryViewModel @Inject constructor(
 
     fun selectDate(calendar: Calendar) {
         _selectedDate.value = calendar
+        val selected = calendar.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
 
-        val updatedWeekDays = _weekDays.value.map { weekDay ->
-            val selectedDayName = dayNameFormatter.format(calendar.time)
-                .replaceFirstChar { it.uppercase() }
-
-            weekDay.copy(isSelected = weekDay.name == selectedDayName)
-        }
-
-        _weekDays.value = updatedWeekDays
+        _weekDays.value = _weekDays.value.map { it.copy(isSelected = it.date == selected) }
     }
 
     @RequiresApi(Build.VERSION_CODES.Q)
@@ -291,6 +267,9 @@ class PoopDiaryViewModel @Inject constructor(
                     return false
                 }
 
+                val locale = context.resources.configuration.locales[0]
+                val pdfDayFormatter = DateTimeFormatter.ofPattern("EEEE dd", locale)
+
                 // Data rows - iterate through poop entries by day
                 _poopEntries.value.forEach { dayEntry ->
                     // Check if we need a new page for the day header
@@ -299,7 +278,10 @@ class PoopDiaryViewModel @Inject constructor(
                     // Draw day header
                     paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
                     paint.textSize = 14f
-                    canvas.drawText(dayEntry.dayName, 50f, yPosition, paint)
+                    canvas.drawText(
+                        dayEntry.date.format(pdfDayFormatter).replaceFirstChar { it.titlecase(locale) },
+                        50f, yPosition, paint
+                    )
                     yPosition += lineHeight
 
                     // Draw separator line
