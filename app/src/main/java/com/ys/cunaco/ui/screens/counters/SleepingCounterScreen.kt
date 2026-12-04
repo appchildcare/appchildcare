@@ -30,6 +30,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.compose.ui.res.stringResource
 import com.ys.cunaco.R
+import com.ys.cunaco.model.CounterType
 import com.ys.cunaco.navigation.NavRoutes
 import com.ys.cunaco.ui.components.PhdLayoutMenu
 import com.ys.cunaco.ui.theme.primaryYellow
@@ -52,14 +53,17 @@ fun SleepingCounterScreen(babyId: String?, navController: NavController,
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            CounterComponent(babyId, navController, viewModel)
+            CounterComponent(babyId, CounterType.SLEEP, navController, viewModel)
         }
     }
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun CounterComponent(babyId: String?, navController: NavController, viewModel: CounterViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
+fun CounterComponent(babyId: String?,
+                     type: CounterType,
+                     navController: NavController,
+                     viewModel: CounterViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
     val counter by viewModel.counter.collectAsState()
     val isRunning by viewModel.isRunning.collectAsState()
 

@@ -31,7 +31,9 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -80,10 +82,11 @@ fun PoopDiaryScreen(
             val darkBrown = Color(0xFF8D6E63)
             val backgroundColor = Color(0xFFFFF8E1)
 
-            val today = LocalDate.now()
-
             // Uses the device language instead of a fixed Spanish locale
             val formatter = DateTimeFormatter.ofPattern("EEEE dd", Locale.getDefault())
+            val locale = LocalConfiguration.current.locales[0]
+            val headerFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEEE dd", locale) }
+            val today = remember { LocalDate.now() }
 
             // Header Section
             PoopHeaderSection(
@@ -114,7 +117,7 @@ fun PoopDiaryScreen(
                 poopEntries.forEach { dayEntry ->
                     item {
                         Text(
-                            text = dayEntry.dayName,
+                            text = dayEntry.date.format(headerFormatter).replaceFirstChar { it.titlecase(locale) },
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = darkBrown,
@@ -193,6 +196,7 @@ fun PoopHeaderSection(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun PoopWeekCalendar(
     weekDays: List<WeekDay> = emptyList()
@@ -200,6 +204,8 @@ fun PoopWeekCalendar(
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        val locale = LocalConfiguration.current.locales[0]
+        val weekDayFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEE d", locale) }
         weekDays.forEach { day ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -207,7 +213,9 @@ fun PoopWeekCalendar(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = day.name,
+                    text = day.date.format(weekDayFormatter)
+                        .replace(".", "")
+                        .replaceFirstChar { it.titlecase(locale) },
                     color = if (day.isSelected) Color(0xFF5D4037) else Color.Gray,
                     fontSize = 12.sp,
                     fontWeight = if (day.isSelected) FontWeight.SemiBold else FontWeight.Normal,

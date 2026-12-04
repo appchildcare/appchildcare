@@ -154,36 +154,6 @@ fun HeadCircumferenceMilestonesRow(navController: NavController) {
 }
 
 @Composable
-fun HeadCircumferenceCard(navController: NavController) {
-    Column(modifier = Modifier.fillMaxWidth(0.90f)) {
-        ClickableCard(
-            title = stringResource(R.string.head_circumference_label),
-            onClick = {
-                navController.navigate(BORN_HEAD_CIRCUMFERENCE_CHART_DETAILS)
-            },
-            type = "head_circumference",
-            backgroundColor = cardMint,
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-    }
-}
-
-@Composable
-fun GrowthMilestonesCard(navController: NavController) {
-    Column(modifier = Modifier.fillMaxWidth(0.90f)) {
-        ClickableCard(
-            title = stringResource(R.string.growth_milestones_description),
-            onClick = {
-                navController.navigate(BORN_RESOURCES)
-            },
-            type = "milestones",
-            backgroundColor = cardMint,
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-    }
-}
-
-@Composable
 fun WeightHeightCardsRow(navController: NavController) {
     Row(
         modifier = Modifier
@@ -197,7 +167,6 @@ fun WeightHeightCardsRow(navController: NavController) {
         ) {
             ClickableCard(
                 title = stringResource(R.string.weight_label),
-//                description = stringResource(R.string.weight_description),
                 onClick = {
                     navController.navigate(BORN_WEIGHT_CHART_DETAILS)
                 },
@@ -212,7 +181,6 @@ fun WeightHeightCardsRow(navController: NavController) {
         ) {
             ClickableCard(
                 title = stringResource(R.string.height_label),
-//                description = stringResource(R.string.height_description),
                 onClick = {
                     navController.navigate(BORN_HEIGHT_WEIGHT_CHART_DETAILS)
                 },
@@ -235,7 +203,6 @@ fun PediatricianCardsRow(navController: NavController) {
         Column(modifier = Modifier.weight(1f)) {
             ClickableCard(
                 title = stringResource(R.string.pediatrician_question_label),
-//                description = "",
                 onClick = { navController.navigate(NavRoutes.PEDIATRICIAN_QUESTIONS) },
                 type = "questions",
                 backgroundColor = cardMint,
@@ -246,7 +213,6 @@ fun PediatricianCardsRow(navController: NavController) {
         Column(modifier = Modifier.weight(1f)) {
             ClickableCard(
                 title = stringResource(R.string.pediatrician_visit_label),
-//                description = "",
                 onClick = { navController.navigate(NavRoutes.PEDIATRICIAN_VISITS) },
                 type = "visit",
                 backgroundColor = cardTeal,
@@ -266,6 +232,7 @@ fun ClickableCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(bottom = 16.dp)
             .clickable { onClick() },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -293,11 +260,10 @@ fun ClickableCard(
         Spacer(modifier = Modifier.height(10.dp))
         Text(
             text = title.uppercase(),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF1F4E5F),
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 4.dp)
         )
         if (description.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))

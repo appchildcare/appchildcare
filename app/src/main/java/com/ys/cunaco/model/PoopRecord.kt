@@ -1,5 +1,7 @@
 package com.ys.cunaco.model
 
+import java.time.LocalDate
+
 data class PoopRecord(
     val timestamp: Long = System.currentTimeMillis(),
     val time: String = "",
@@ -10,13 +12,10 @@ data class PoopRecord(
     val createdAt: Long = System.currentTimeMillis()
 )
 
-data class DayPoopEntry(
-    val dayName: String,
-    val poops: List<PoopRecord>
-)
+data class DayPoopEntry(val date: LocalDate, val poops: List<PoopRecord>)
 
 data class WeekDay(
-    val name: String,
+    val date: LocalDate,
     val isSelected: Boolean = false,
     val poopCount: Int = 0
 )

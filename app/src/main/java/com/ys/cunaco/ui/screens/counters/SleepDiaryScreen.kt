@@ -70,7 +70,6 @@ data class SleepWeekDay(
 fun SleepDiaryScreen(
     babyId: String?,
     viewModel: SleepReportViewModel = hiltViewModel(),
-//    newViewModel: SleepReportViewModel = hiltViewModel(),
     navController: NavHostController,
     openDrawer: () -> Unit
 ) {

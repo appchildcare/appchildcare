@@ -5,14 +5,14 @@
     <string name="sign_out_title">¿Cerrar sesión?</string>
     <string name="sign_out_description">Estás a punto de cerrar sesión. ¿Deseas continuar?</string>
     <string name="cancel">Cancelar</string>
-    <string name="head_circumference_label">Perímetro cefálico</string>
+    <string name="head_circumference_label">Perímetro\ncefálico</string>
     <string name="head_circumference_description">Seguimiento del crecimiento del perímetro cefálico</string>
     <string name="weight_label">Peso</string>
     <string name="weight_description">Seguimiento del peso del bebé</string>
-    <string name="growth_milestones_description">Signos de alerta</string>
+    <string name="growth_milestones_description">Signos de\nalerta</string>
     <string name="height_label">Altura</string>
     <string name="height_description">Seguimiento de la altura del bebé</string>
-    <string name="pediatrician_visit_label">Visitas al pediatra</string>
+    <string name="pediatrician_visit_label">Visitas al\npediatra</string>
     <string name="baby_selector_label">Seleccionar bebé</string>
     <plurals name="baby_selector_years">
         <item quantity="one">%d año</item>
@@ -194,6 +194,10 @@
     <string name="sleep_counter_view_reports">Ver Reportes</string>
 
     <!-- Lactation counter screen -->
+    <string name="lactation_report_doses">Ha tomando leche de</string>
+    <string name="lactation_report_title">Reporte de lactancia</string>
+    <string name="lactation_report_current_date">Fecha actual</string>
+    <string name="lactation_report_no_records">Sin registros</string>
     <string name="lactation_counter_title">Lactancia</string>
     <string name="lactation_counter_image_description">Ilustración de lactancia</string>
     <string name="lactation_type_label">Tipo de Lactancia</string>
@@ -410,4 +414,17 @@
     <string name="pediatric_visit_head_circumference_label">Perímetro cefálico (cm):</string>
     <string name="pediatric_visit_next_visit_label">Próxima visita:</string>
     <string name="pediatric_visit_edit_title">Editar visita</string>
+
+    <string name="counter_notification_title_sleep">Contador de sueño</string>
+    <string name="counter_notification_title_breastfeeding">Contador de lactancia</string>
+    <string name="counter_notification_time">Tiempo: %1$s</string>
+    <string name="counter_notification_start">Iniciar</string>
+    <string name="counter_notification_stop">Detener</string>
+
+    <string name="lactation_time_since_last">Tiempo desde última toma • %1$s</string>
+
+    <string name="counter_action_start">Iniciar</string>
+    <string name="counter_action_stop">Detener</string>
+    <string name="counter_time_minutes_seconds">%1$dm %2$ds</string>
+    <string name="counter_time_seconds">%1$ds</string>
 </resources>

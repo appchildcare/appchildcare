@@ -5,14 +5,14 @@
     <string name="sign_out_title">¿Cerrar sesión?</string>
     <string name="sign_out_description">Estás a punto de cerrar sesión. ¿Deseas continuar?</string>
     <string name="cancel">Cancelar</string>
-    <string name="head_circumference_label">Head circumference</string>
+    <string name="head_circumference_label">Head\ncircumference</string>
     <string name="head_circumference_description">Monitoring head circumference growth</string>
     <string name="weight_label">Weight</string>
     <string name="weight_description">Baby weight tracking</string>
-    <string name="growth_milestones_description">Growth Milestones</string>
+    <string name="growth_milestones_description">Growth\nMilestones</string>
     <string name="height_label">Height</string>
     <string name="height_description">Baby Height Tracking</string>
-    <string name="pediatrician_visit_label">Pediatrician Visits</string>
+    <string name="pediatrician_visit_label">Pediatrician\nVisits</string>
     <string name="baby_selector_label">Select baby</string>
     <plurals name="baby_selector_years">
         <item quantity="one">%d año</item>
@@ -199,6 +199,10 @@
     <string name="sleep_counter_view_reports">View reports</string>
 
     <!-- Lactation counter screen -->
+    <string name="lactation_report_doses">Milk taken from</string>
+    <string name="lactation_report_title">Lactation report</string>
+    <string name="lactation_report_current_date">Current Date</string>
+    <string name="lactation_report_no_records">No records</string>
     <string name="lactation_counter_title">Breastfeeding</string>
     <string name="lactation_counter_image_description">Breastfeeding illustration</string>
     <string name="lactation_type_label">Feeding type</string>
@@ -415,4 +419,19 @@
     <string name="pediatric_visit_head_circumference_label">Head Circumference (cm):</string>
     <string name="pediatric_visit_next_visit_label">Next Visit:</string>
     <string name="pediatric_visit_edit_title">Edit Visit</string>
+
+    <string name="counter_notification_title_sleep">Sleep counter</string>
+    <string name="counter_notification_title_breastfeeding">Breastfeeding counter</string>
+    <string name="counter_notification_time">Time: %1$s</string>
+    <string name="counter_notification_start">Start</string>
+    <string name="counter_notification_stop">Stop</string>
+
+    <string name="lactation_time_since_last">Time since last feeding • %1$s</string>
+    <string name="duration_hours_minutes" translatable="false">%1$dh %2$dmin</string>
+    <string name="duration_minutes" translatable="false">%1$dmin</string>
+
+    <string name="counter_action_start">Start</string>
+    <string name="counter_action_stop">Stop</string>
+    <string name="counter_time_minutes_seconds">%1$dm %2$ds</string>
+    <string name="counter_time_seconds">%1$ds</string>
 </resources>
