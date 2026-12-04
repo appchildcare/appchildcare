@@ -32,7 +32,7 @@ import com.ys.cunaco.ui.components.PhdLayoutMenu
 import com.ys.cunaco.viewmodel.LactancyDiaryViewModel
 import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Locale
+import kotlin.math.roundToInt
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
@@ -255,9 +255,12 @@ fun LactancyRecordCard(
     backgroundColor: Color,
     darkGreen: Color
 ) {
-    val startTime = formatHourFraction(entry.startHourFraction)
-    val endTime = formatHourFraction(entry.startHourFraction + entry.durationHours)
-    val durationFormatted = formatLactancyDuration(entry.durationHours)
+    val startMinutes = (entry.startHourFraction * 60).roundToInt()
+    val durationMinutes = (entry.durationHours * 60).roundToInt()
+    val endMinutes = startMinutes + durationMinutes
+    val startTime = formatMinutesOfDay(startMinutes)
+    val endTime = formatMinutesOfDay(endMinutes)
+    val durationFormatted = formatLactancyDuration(durationMinutes)
 
     // Get lactation type info
     val lactationType = getLactationTypeInfo(entry.lactancyType ?: "natural")
@@ -411,10 +414,15 @@ fun getLactationTypeInfo(lactancyType: String): LactationTypeInfo {
     }
 }
 
-fun formatLactancyDuration(durationMinutes: Float): String {
-    val hours = (durationMinutes / 60).toInt()
-    val minutes = (durationMinutes % 60).toInt()
+fun formatMinutesOfDay(totalMinutes: Int): String {
+    val hours = (totalMinutes / 60) % 24
+    val minutes = totalMinutes % 60
+    return String.format("%02d:%02d", hours, minutes)
+}
 
+fun formatLactancyDuration(durationMinutes: Int): String {
+    val hours = durationMinutes / 60
+    val minutes = durationMinutes % 60
     return if (hours > 0) {
         String.format("%dh %02dmin", hours, minutes)
     } else {
