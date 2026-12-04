@@ -19,7 +19,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAdjusters
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -67,41 +71,22 @@ class LactancyDiaryViewModel @Inject constructor(
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun generateCurrentWeek() {
-        val calendar = Calendar.getInstance()
-        val today = Calendar.getInstance()
+        val zone = ZoneId.systemDefault()
+        val locale = Locale.getDefault()
+        val today = LocalDate.now(zone)
+        val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        val formatter = DateTimeFormatter.ofPattern("EEE dd", locale)
 
-        // Set to Monday of current week
-        calendar.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
-
-        val weekDaysList = mutableListOf<LactationWeekDay>()
-
-        repeat(7) { dayIndex ->
-            val dayName = dayNameFormatter.format(calendar.time)
-                .replaceFirstChar { it.uppercase() }
-
-            val isToday = calendar.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR) &&
-                    calendar.get(Calendar.YEAR) == today.get(Calendar.YEAR)
-
-            val locale = Locale.getDefault()
-            val formatter = SimpleDateFormat("EEE dd", locale)
-
-            weekDaysList.add(
-                LactationWeekDay(
-                    name = formatter.format(calendar.time).replaceFirstChar { it.titlecase(locale) },
-                    date = calendar.toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
-                    isSelected = isToday,
-                    lactationCount = 0
-                )
+        _weekDays.value = (0L..6L).map { offset ->
+            val date = monday.plusDays(offset)
+            LactationWeekDay(
+                name = date.format(formatter).replaceFirstChar { it.titlecase(locale) },
+                date = date,
+                isSelected = date == today,
+                lactationCount = 0
             )
-
-            if (isToday) {
-                _selectedDate.value = calendar.clone() as Calendar
-            }
-
-            calendar.add(Calendar.DAY_OF_MONTH, 1)
         }
-
-        _weekDays.value = weekDaysList
+        _selectedDate.value = Calendar.getInstance()
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -174,28 +159,11 @@ class LactancyDiaryViewModel @Inject constructor(
     }
 
     private fun updateWeekDaysWithData(entries: List<LactationEntry>) {
-        val updatedWeekDays = _weekDays.value.map { weekDay ->
-            // Find matching entry for this day
-            val matchingEntry = entries.find { entry ->
-                // Remove year from entry name for comparison
-                val entryDisplayName = entry.dayName
-                    .replace(Regex(",?\\s*\\d{4}"), "")
-                    .trim()
-                    .lowercase()
+        val countByDate = entries.associate { it.date to it.items.size }
 
-                val weekDayName = weekDay.name.lowercase()
-
-                // Match by day name and day number
-                entryDisplayName == weekDayName
-            }
-
-            // Update the count if we found matching data
-            weekDay.copy(
-                lactationCount = matchingEntry?.items?.size ?: 0
-            )
+        _weekDays.value = _weekDays.value.map { weekDay ->
+            weekDay.copy(lactationCount = countByDate[weekDay.date] ?: 0)
         }
-
-        _weekDays.value = updatedWeekDays
     }
 
     private fun getDurationSeconds(doc: DocumentSnapshot): Int {
