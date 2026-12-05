@@ -1,4 +1,4 @@
-package com.ys.cunaco.utils
+package com.yas.cunaco.utils
 
 import android.app.Activity
 import android.content.Context
@@ -8,7 +8,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.app.AlertDialog
-import com.ys.cunaco.R
+import com.yas.cunaco.R
 
 object BatteryOptimizationHelper {
 

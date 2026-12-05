@@ -1,11 +1,8 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.annotation.SuppressLint
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.content.ContentValues
 import android.content.Context
-import android.content.Intent
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
@@ -20,16 +17,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import com.ys.cunaco.model.MedicineRecord
-import com.ys.cunaco.repository.BabyPreferencesRepository
-import com.ys.cunaco.workers.MedicineNotificationWorker
-import com.ys.cunaco.workers.MedicineReminderReceiver
+import com.yas.cunaco.model.MedicineRecord
+import com.yas.cunaco.repository.BabyPreferencesRepository
+import com.yas.cunaco.workers.MedicineNotificationWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -148,15 +145,13 @@ class MedicineRegistrationViewModel @Inject constructor(
             }
     }
 
-    @SuppressLint("ServiceCast")
+
     private fun scheduleNotification(medicineRecord: MedicineRecord) {
-        // This method schedules the push notification
-        // You'll need to implement this based on your notification service
-        // (WorkManager, AlarmManager, or Firebase Cloud Messaging)
-
-        Log.d("MedicineRegistrationVM", "Scheduling notification for ${medicineRecord.medicineName} at ${medicineRecord.reminderDate} ${medicineRecord.timeToTake}")
-
-        // Example implementation with WorkManager:
+        Log.d(
+            "MedicineRegistrationVM",
+            "Scheduling notification for ${medicineRecord.medicineName} " +
+                    "at ${medicineRecord.reminderDate} ${medicineRecord.timeToTake}"
+        )
 
         val data = workDataOf(
             "medicineId" to medicineRecord.id,
@@ -164,57 +159,46 @@ class MedicineRegistrationViewModel @Inject constructor(
             "timeToTake" to medicineRecord.timeToTake
         )
 
-        // Parse reminder date and time
-        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
-        val reminderDateTime = dateFormat.parse("${medicineRecord.reminderDate} ${medicineRecord.timeToTake}")
-
-        if (reminderDateTime != null) {
-            val delay = reminderDateTime.time - System.currentTimeMillis()
-
-            if (delay > 0) {
-                val notificationWork = OneTimeWorkRequestBuilder<MedicineNotificationWorker>()
-                    .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-                    .setInputData(data)
-                    .addTag("medicine_reminder_${medicineRecord.id}")
-                    .build()
-
-                WorkManager.getInstance(context).enqueue(notificationWork)
-                Log.d("MedicineRegistrationVM", "Notification scheduled for $delay milliseconds from now")
-            }
-        }
-
-        val intent = Intent(context, MedicineReminderReceiver::class.java).apply {
-            putExtra("medicineId", medicineRecord.id)
-            putExtra("medicineName", medicineRecord.medicineName)
-            putExtra("timeToTake", medicineRecord.timeToTake)
-        }
-
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            medicineRecord.id.hashCode(),
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        val dateFormat = SimpleDateFormat(
+            "yyyy-MM-dd HH:mm",
+            Locale.getDefault()
         )
 
-        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val reminderDateTime = dateFormat.parse(
+            "${medicineRecord.reminderDate} ${medicineRecord.timeToTake}"
+        )
 
-        if (reminderDateTime != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                alarmManager.setExactAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP,
-                    reminderDateTime.time,
-                    pendingIntent
-                )
-            } else {
-                alarmManager.setExact(
-                    AlarmManager.RTC_WAKEUP,
-                    reminderDateTime.time,
-                    pendingIntent
-                )
-            }
-            Log.d("MedicineRegistrationVM", "Alarm set for ${reminderDateTime.time}")
+        if (reminderDateTime == null) {
+            Log.e("MedicineRegistrationVM", "Invalid reminder date")
+            return
         }
+
+        val delay = reminderDateTime.time - System.currentTimeMillis()
+
+        if (delay <= 0) {
+            Log.d("MedicineRegistrationVM", "Reminder time has already passed")
+            return
+        }
+
+        val notificationWork =
+            OneTimeWorkRequestBuilder<MedicineNotificationWorker>()
+                .setInitialDelay(delay, TimeUnit.MILLISECONDS)
+                .setInputData(data)
+                .addTag("medicine_reminder_${medicineRecord.id}")
+                .build()
+
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            "medicine_reminder_${medicineRecord.id}",
+            ExistingWorkPolicy.REPLACE,
+            notificationWork
+        )
+
+        Log.d(
+            "MedicineRegistrationVM",
+            "Medicine notification scheduled in $delay milliseconds"
+        )
     }
+
 
     fun loadMedicineRecords() {
         val userId = auth.currentUser?.uid ?: return
@@ -274,28 +258,16 @@ class MedicineRegistrationViewModel @Inject constructor(
             }
     }
 
+
     private fun cancelNotification(medicineRecord: MedicineRecord) {
-        // Cancel the scheduled notification
-        Log.d("MedicineRegistrationVM", "Canceling notification for ${medicineRecord.medicineName}")
-
-        // Example with WorkManager:
-        /*
-        WorkManager.getInstance(context)
-            .cancelAllWorkByTag("medicine_reminder_${medicineRecord.id}")
-        */
-
-        // Example with AlarmManager:
-        /*
-        val intent = Intent(context, MedicineReminderReceiver::class.java)
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            medicineRecord.id.hashCode(),
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        Log.d(
+            "MedicineRegistrationVM",
+            "Canceling notification for ${medicineRecord.medicineName}"
         )
-        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        alarmManager.cancel(pendingIntent)
-        */
+
+        WorkManager.getInstance(context).cancelUniqueWork(
+            "medicine_reminder_${medicineRecord.id}"
+        )
     }
 
     private fun clearForm() {

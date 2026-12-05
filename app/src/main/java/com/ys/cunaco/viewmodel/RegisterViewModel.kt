@@ -1,10 +1,10 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.userProfileChangeRequest
-import com.ys.cunaco.model.UserRegistrationData
+import com.yas.cunaco.model.UserRegistrationData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject

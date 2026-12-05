@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.os.Build
 import android.util.Log
@@ -11,8 +11,8 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import com.ys.cunaco.model.Vaccine
-import com.ys.cunaco.repository.BabyPreferencesRepository
+import com.yas.cunaco.model.Vaccine
+import com.yas.cunaco.repository.BabyPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

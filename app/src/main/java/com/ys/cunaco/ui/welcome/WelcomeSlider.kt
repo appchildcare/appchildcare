@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.welcome
+package com.yas.cunaco.ui.welcome
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,11 +33,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.ys.cunaco.R
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.ui.splash.navigateSafely
-import com.ys.cunaco.ui.theme.primaryTeal
-import com.ys.cunaco.ui.theme.secondaryYellow
+import com.yas.cunaco.R
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.ui.splash.navigateSafely
+import com.yas.cunaco.ui.theme.primaryTeal
+import com.yas.cunaco.ui.theme.secondaryYellow
 import kotlinx.coroutines.launch
 
 data class SlideData(

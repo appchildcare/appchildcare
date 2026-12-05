@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.util.Log
 import androidx.lifecycle.ViewModel

@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens
+package com.yas.cunaco.ui.screens
 
 import android.annotation.SuppressLint
 import android.util.Log
@@ -40,7 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.ys.cunaco.viewmodel.MotherProfileViewModel
+import com.yas.cunaco.viewmodel.MotherProfileViewModel
 import java.util.Calendar
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")

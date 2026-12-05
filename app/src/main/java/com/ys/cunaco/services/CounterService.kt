@@ -1,13 +1,13 @@
-package com.ys.cunaco.services
+package com.yas.cunaco.services
 
 import android.app.*
 import android.content.*
 import android.os.*
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import com.ys.cunaco.R
-import com.ys.cunaco.model.CounterType
-import com.ys.cunaco.ui.main.MainActivity
+import com.yas.cunaco.R
+import com.yas.cunaco.model.CounterType
+import com.yas.cunaco.ui.main.MainActivity
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableSharedFlow
 

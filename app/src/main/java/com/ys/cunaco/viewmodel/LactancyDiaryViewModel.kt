@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.os.Build
 import android.util.Log
@@ -9,10 +9,10 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import com.ys.cunaco.model.Lactation
-import com.ys.cunaco.model.LactationEntry
-import com.ys.cunaco.model.LactationWeekDay
-import com.ys.cunaco.repository.BabyPreferencesRepository
+import com.yas.cunaco.model.Lactation
+import com.yas.cunaco.model.LactationEntry
+import com.yas.cunaco.model.LactationWeekDay
+import com.yas.cunaco.repository.BabyPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

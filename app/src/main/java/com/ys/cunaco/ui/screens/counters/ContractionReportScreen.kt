@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.counters
+package com.yas.cunaco.ui.screens.counters
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -17,9 +17,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.viewmodel.ContractionCounterViewModel
-import com.ys.cunaco.viewmodel.ContractionInterval
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.viewmodel.ContractionCounterViewModel
+import com.yas.cunaco.viewmodel.ContractionInterval
 import java.time.format.DateTimeFormatter
 
 @RequiresApi(Build.VERSION_CODES.O)

@@ -1,4 +1,4 @@
-package com.ys.cunaco.model
+package com.yas.cunaco.model
 
 data class User(
     val uid: String = "",

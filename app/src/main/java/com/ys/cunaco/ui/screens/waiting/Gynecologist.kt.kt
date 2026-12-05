@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.waiting
+package com.yas.cunaco.ui.screens.waiting
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +19,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.ys.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.ui.components.PhdLayoutMenu
 
 @Composable
 fun GynecologistScreen(navController: NavController = rememberNavController(),

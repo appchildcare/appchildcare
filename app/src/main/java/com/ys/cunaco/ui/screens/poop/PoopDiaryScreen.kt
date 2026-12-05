@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.poop
+package com.yas.cunaco.ui.screens.poop
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -43,11 +43,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.compose.ui.res.stringResource
-import com.ys.cunaco.R
-import com.ys.cunaco.model.PoopRecord
-import com.ys.cunaco.model.WeekDay
-import com.ys.cunaco.viewmodel.PoopDiaryViewModel
-import com.ys.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.R
+import com.yas.cunaco.model.PoopRecord
+import com.yas.cunaco.model.WeekDay
+import com.yas.cunaco.viewmodel.PoopDiaryViewModel
+import com.yas.cunaco.ui.components.PhdLayoutMenu
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Calendar

@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.content.ContentValues
 import android.content.Context
@@ -23,13 +23,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import com.ys.cunaco.R
-import com.ys.cunaco.model.DayPoopEntry
-import com.ys.cunaco.model.PoopRecord
-import com.ys.cunaco.model.WeekDay
-import com.ys.cunaco.repository.BabyPreferencesRepository
-import com.ys.cunaco.ui.screens.poop.formatTimestamp
-import com.ys.cunaco.util.DateUtil
+import com.yas.cunaco.R
+import com.yas.cunaco.model.DayPoopEntry
+import com.yas.cunaco.model.PoopRecord
+import com.yas.cunaco.model.WeekDay
+import com.yas.cunaco.repository.BabyPreferencesRepository
+import com.yas.cunaco.ui.screens.poop.formatTimestamp
+import com.yas.cunaco.util.DateUtil
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
