@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.poop
+package com.yas.cunaco.ui.screens.poop
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -31,11 +31,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.compose.ui.res.stringResource
-import com.ys.cunaco.R
-import com.ys.cunaco.navigation.NavRoutes.POOP_REGISTER
-import com.ys.cunaco.navigation.NavRoutes.POOP_TRACKING
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.ui.theme.primaryTeal
+import com.yas.cunaco.R
+import com.yas.cunaco.navigation.NavRoutes.POOP_REGISTER
+import com.yas.cunaco.navigation.NavRoutes.POOP_TRACKING
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.ui.theme.primaryTeal
 
 
 @Composable

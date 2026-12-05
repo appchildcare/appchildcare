@@ -1,10 +1,10 @@
-package com.ys.cunaco.ui.components
+package com.yas.cunaco.ui.components
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.ys.cunaco.navigation.NavRoutes
+import com.yas.cunaco.navigation.NavRoutes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -13,9 +13,9 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.ys.cunaco.R
-import com.ys.cunaco.ui.theme.primaryTeal
-import com.ys.cunaco.viewmodel.LoginViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.ui.theme.primaryTeal
+import com.yas.cunaco.viewmodel.LoginViewModel
 
 data class NavBarItem(val route: String, val label: Int, val icon: ImageVector)
 

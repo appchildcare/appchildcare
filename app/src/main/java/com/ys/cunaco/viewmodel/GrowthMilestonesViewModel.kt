@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.util.Log
 import androidx.compose.runtime.mutableStateOf
@@ -8,7 +8,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.runtime.State
 import androidx.lifecycle.viewModelScope
-import com.ys.cunaco.repository.BabyPreferencesRepository
+import com.yas.cunaco.repository.BabyPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

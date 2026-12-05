@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.google.firebase.auth.FirebaseAuth

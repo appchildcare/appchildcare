@@ -1,5 +1,5 @@
 
-package com.ys.cunaco.utils
+package com.yas.cunaco.utils
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -9,7 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
-import com.ys.cunaco.R
+import com.yas.cunaco.R
 
 object NotificationPermissionHelper {
 

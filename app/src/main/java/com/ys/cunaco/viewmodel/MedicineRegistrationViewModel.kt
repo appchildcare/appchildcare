@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
@@ -26,10 +26,10 @@ import androidx.work.workDataOf
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import com.ys.cunaco.model.MedicineRecord
-import com.ys.cunaco.repository.BabyPreferencesRepository
-import com.ys.cunaco.workers.MedicineNotificationWorker
-import com.ys.cunaco.workers.MedicineReminderReceiver
+import com.yas.cunaco.model.MedicineRecord
+import com.yas.cunaco.repository.BabyPreferencesRepository
+import com.yas.cunaco.workers.MedicineNotificationWorker
+import com.yas.cunaco.workers.MedicineReminderReceiver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers

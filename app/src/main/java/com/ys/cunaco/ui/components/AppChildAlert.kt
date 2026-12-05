@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.components
+package com.yas.cunaco.ui.components
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button

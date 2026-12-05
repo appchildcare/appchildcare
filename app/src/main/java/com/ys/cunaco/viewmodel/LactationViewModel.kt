@@ -1,4 +1,4 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.content.Context
 import android.content.Intent
@@ -11,9 +11,9 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.ys.cunaco.model.CounterType
-import com.ys.cunaco.repository.BabyPreferencesRepository
-import com.ys.cunaco.services.CounterService
+import com.yas.cunaco.model.CounterType
+import com.yas.cunaco.repository.BabyPreferencesRepository
+import com.yas.cunaco.services.CounterService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.channels.awaitClose

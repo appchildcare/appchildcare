@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.born
+package com.yas.cunaco.ui.screens.born
 
 import android.annotation.SuppressLint
 import android.os.Build
@@ -25,12 +25,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
-import com.ys.cunaco.R
-import com.ys.cunaco.ui.components.*
-import com.ys.cunaco.ui.screens.billing.BillingScreen
-import com.ys.cunaco.viewmodel.BabyDataViewModel
-import com.ys.cunaco.viewmodel.BabyStatusViewModel
-import com.ys.cunaco.viewmodel.LoginViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.ui.components.*
+import com.yas.cunaco.ui.screens.billing.BillingScreen
+import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.yas.cunaco.viewmodel.BabyStatusViewModel
+import com.yas.cunaco.viewmodel.LoginViewModel
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*

@@ -1,4 +1,4 @@
-package com.ys.cunaco.util
+package com.yas.cunaco.util
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

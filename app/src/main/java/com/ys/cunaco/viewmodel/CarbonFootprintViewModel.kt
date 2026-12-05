@@ -1,10 +1,10 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import com.ys.cunaco.R
+import com.yas.cunaco.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.math.ceil

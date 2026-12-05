@@ -1,4 +1,4 @@
-package com.ys.cunaco.repository
+package com.yas.cunaco.repository
 
 import android.util.Log
 import androidx.datastore.core.DataStore

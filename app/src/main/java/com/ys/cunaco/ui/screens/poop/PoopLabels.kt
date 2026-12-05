@@ -1,11 +1,11 @@
-package com.ys.cunaco.ui.screens.poop
+package com.yas.cunaco.ui.screens.poop
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.ys.cunaco.R
-import com.ys.cunaco.model.PoopColor
-import com.ys.cunaco.model.PoopSize
-import com.ys.cunaco.model.PoopTexture
+import com.yas.cunaco.R
+import com.yas.cunaco.model.PoopColor
+import com.yas.cunaco.model.PoopSize
+import com.yas.cunaco.model.PoopTexture
 
 @Composable
 fun PoopColor.label(): String = when (this) {

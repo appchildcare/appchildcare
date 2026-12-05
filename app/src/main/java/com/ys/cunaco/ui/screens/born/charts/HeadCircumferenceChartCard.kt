@@ -15,10 +15,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.ui.components.custom.LegendItem
-import com.ys.cunaco.ui.theme.primaryGray
-import com.ys.cunaco.viewmodel.GrowthMilestonesViewModel
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.ui.components.custom.LegendItem
+import com.yas.cunaco.ui.theme.primaryGray
+import com.yas.cunaco.viewmodel.GrowthMilestonesViewModel
 import kotlin.math.ceil
 
 @Composable

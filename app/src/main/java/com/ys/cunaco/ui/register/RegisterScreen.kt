@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.register
+package com.yas.cunaco.ui.register
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -18,15 +18,15 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.ys.cunaco.R
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.ui.theme.primaryGray
-import com.ys.cunaco.ui.theme.primaryTeal
-import com.ys.cunaco.ui.theme.secondaryCream
-import com.ys.cunaco.ui.theme.secondaryLightGray
-import com.ys.cunaco.viewmodel.BabyDataViewModel
-import com.ys.cunaco.viewmodel.LoginViewModel
-import com.ys.cunaco.viewmodel.RegisterViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.ui.theme.primaryGray
+import com.yas.cunaco.ui.theme.primaryTeal
+import com.yas.cunaco.ui.theme.secondaryCream
+import com.yas.cunaco.ui.theme.secondaryLightGray
+import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.yas.cunaco.viewmodel.LoginViewModel
+import com.yas.cunaco.viewmodel.RegisterViewModel
 
 @Composable
 fun RegisterScreen(

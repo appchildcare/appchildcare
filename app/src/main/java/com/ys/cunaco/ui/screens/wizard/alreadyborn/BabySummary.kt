@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.wizard.alreadyborn
+package com.yas.cunaco.ui.screens.wizard.alreadyborn
 
 import android.util.Log
 import android.widget.Toast
@@ -11,10 +11,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.viewmodel.BabyDataViewModel
-import com.ys.cunaco.viewmodel.BabyStatusViewModel
-import com.ys.cunaco.viewmodel.WizardViewModel
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.yas.cunaco.viewmodel.BabyStatusViewModel
+import com.yas.cunaco.viewmodel.WizardViewModel
 
 @Composable
 fun BabySummary(

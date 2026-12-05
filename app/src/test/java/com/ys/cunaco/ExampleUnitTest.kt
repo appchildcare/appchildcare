@@ -1,4 +1,4 @@
-package com.ys.cunaco
+package com.yas.cunaco
 
 import org.junit.Test
 

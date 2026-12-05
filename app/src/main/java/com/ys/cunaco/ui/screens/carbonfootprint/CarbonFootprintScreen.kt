@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.ys.cunaco.ui.screens.carbonfootprint
+package com.yas.cunaco.ui.screens.carbonfootprint
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,11 +33,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.ys.cunaco.R
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.ui.components.PhdSubtitle
-import com.ys.cunaco.ui.theme.primaryYellow
-import com.ys.cunaco.viewmodel.CarbonFootprintViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.ui.components.PhdSubtitle
+import com.yas.cunaco.ui.theme.primaryYellow
+import com.yas.cunaco.viewmodel.CarbonFootprintViewModel
 import java.util.Locale
 
 @Composable

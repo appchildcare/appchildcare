@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.wizard.alreadyborn
+package com.yas.cunaco.ui.screens.wizard.alreadyborn
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -10,8 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.viewmodel.BabyDataViewModel
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.viewmodel.BabyDataViewModel
 
 @Composable
 fun BabyBloodTypeScreen(navController: NavHostController, viewModel: BabyDataViewModel = viewModel()) {

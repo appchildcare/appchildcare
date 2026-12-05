@@ -1,4 +1,4 @@
-package com.ys.cunaco.services
+package com.yas.cunaco.services
 
 import android.app.Activity
 import android.content.ContentValues
@@ -17,7 +17,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.widget.Toast
 import androidx.core.content.FileProvider
-import com.ys.cunaco.util.DateUtil
+import com.yas.cunaco.util.DateUtil
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat

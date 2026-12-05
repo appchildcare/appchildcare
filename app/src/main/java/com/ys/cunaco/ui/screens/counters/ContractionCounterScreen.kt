@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.counters
+package com.yas.cunaco.ui.screens.counters
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -27,12 +27,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.ys.cunaco.R
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.ui.theme.primaryYellow
-import com.ys.cunaco.ui.theme.secondaryAqua
-import com.ys.cunaco.viewmodel.ContractionCounterViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.ui.theme.primaryYellow
+import com.yas.cunaco.ui.theme.secondaryAqua
+import com.yas.cunaco.viewmodel.ContractionCounterViewModel
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable

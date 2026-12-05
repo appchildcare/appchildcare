@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.billing
+package com.yas.cunaco.ui.screens.billing
 
 import android.app.Activity
 import android.content.Intent
@@ -20,8 +20,8 @@ import android.os.Handler
 import android.os.Looper
 import androidx.compose.material3.SnackbarHost
 import com.android.billingclient.api.*
-import com.ys.cunaco.ui.main.MainActivity
-import com.ys.cunaco.viewmodel.UserDataViewModel
+import com.yas.cunaco.ui.main.MainActivity
+import com.yas.cunaco.viewmodel.UserDataViewModel
 import kotlinx.coroutines.launch
 
 // Billing Screen with Google Play Billing Library Integration
