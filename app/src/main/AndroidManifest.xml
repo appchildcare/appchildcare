@@ -47,12 +47,6 @@
             android:exported="false"
             tools:ignore="Instantiatable" />
 
-        <!-- Register the BroadcastReceiver for AlarmManager -->
-        <receiver
-            android:name=".workers.MedicineReminderReceiver"
-            android:enabled="true"
-            android:exported="false" />
-
         <activity
             android:name=".ui.main.MainActivity"
             android:exported="true"
