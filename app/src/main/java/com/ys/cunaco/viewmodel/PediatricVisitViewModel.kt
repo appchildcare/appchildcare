@@ -1,17 +1,14 @@
 package com.yas.cunaco.viewmodel
 
 import android.annotation.SuppressLint
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
-import android.os.Build
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
@@ -19,7 +16,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.yas.cunaco.model.PediatricianVisit
 import com.yas.cunaco.repository.BabyPreferencesRepository
-import com.yas.cunaco.workers.PediatricVisitNotificationReceiver
 import com.yas.cunaco.workers.PediatricVisitNotificationWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -176,97 +172,37 @@ class PediatricVisitViewModel @Inject constructor(
 
     @SuppressLint("ServiceCast")
     private fun scheduleNotification(pediatrician: PediatricianVisit) {
-        Log.d("PediatricianVM", "Scheduling notification for ${pediatrician.nextVisit}")
-
-        val data = workDataOf(
-            "visitId" to pediatrician.id,
-            "nextVisit" to pediatrician.nextVisit
+        val dateFormat = SimpleDateFormat(
+            "yyyy-MM-dd HH:mm",
+            Locale.getDefault()
         )
 
-        // Parse reminder date and time
-        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
-        val reminderDateTime = try {
-            dateFormat.parse("${pediatrician.nextVisit}")
-        } catch (e: Exception) {
-            Log.e("PediatricianVM", "Failed to parse nextVisit: ${pediatrician.nextVisit}", e)
-            null
+        val reminderDateTime = dateFormat.parse(pediatrician.nextVisit)
+            ?: return
+
+        val delay = reminderDateTime.time - System.currentTimeMillis()
+
+        if (delay <= 0) {
+            Log.w("PediatricianVM", "Reminder date is in the past")
+            return
         }
 
-        if (reminderDateTime != null) {
-            // Subtract 1 day (24 hours) from the reminder date
-            val oneDayInMillis = 24 * 60 * 60 * 1000L // 24 hours in milliseconds
-            val notificationTime = reminderDateTime.time  //- oneDayInMillis
-            val delay = notificationTime - System.currentTimeMillis()
+        val data = workDataOf(
+            PediatricVisitNotificationWorker.KEY_VISIT_ID to pediatrician.id,
+            PediatricVisitNotificationWorker.KEY_NEXT_VISIT to pediatrician.nextVisit
+        )
 
-            // ADD THESE LOGS
-            Log.d("PediatricianVM", "nextVisit raw value: ${pediatrician.nextVisit}")
-            Log.d("PediatricianVM", "Parsed reminderDateTime: $reminderDateTime")
-            Log.d("PediatricianVM", "Notification time: ${Date(notificationTime)}")
-            Log.d("PediatricianVM", "Current time: ${Date(System.currentTimeMillis())}")
-            Log.d("PediatricianVM", "Delay in minutes: ${delay / 1000 / 60}")
+        val notificationWork =
+            OneTimeWorkRequestBuilder<PediatricVisitNotificationWorker>()
+                .setInitialDelay(delay, TimeUnit.MILLISECONDS)
+                .setInputData(data)
+                .addTag("pediatrician_visit_reminder_${pediatrician.id}")
+                .build()
 
-            if (delay > 0) {
-                Log.d("PediatricianVM", "✅ Scheduling notification...")
-            } else {
-                Log.d("PediatricianVM", "❌ Delay is negative, notification NOT scheduled. Set nextVisit further in the future.")
-            }
-
-            if (delay > 0) {
-                // WorkManager notification
-                val notificationWork = OneTimeWorkRequestBuilder<PediatricVisitNotificationWorker>()
-                    .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-                    .setInputData(data)
-                    .addTag("pediatrician_visit_reminder_${pediatrician.id}")
-                    .build()
-
-//                WorkManager.getInstance(context).enqueue(notificationWork)
-
-                WorkManager.getInstance(context)
-                    .getWorkInfosByTagLiveData("pediatrician_visit_reminder_${pediatrician.id}")
-                    .observeForever { workInfoList ->
-                        workInfoList?.forEach { workInfo ->
-                            Log.d("PediatricianVM", "WorkInfo state: ${workInfo.state}")
-                        }
-                    }
-
-                val notificationDate = Date(notificationTime)
-                Log.d("PediatricianVM", "Notification scheduled for ${dateFormat.format(notificationDate)} (1 day before visit)")
-            } else {
-                Log.d("PediatricianVM", "Notification time is in the past, not scheduling")
-            }
-
-            // AlarmManager notification (also 1 day before)
-            val intent = Intent(context, PediatricVisitNotificationReceiver::class.java).apply {
-                putExtra("visitId", pediatrician.id)
-                putExtra("nextVisit", pediatrician.nextVisit)
-            }
-
-            val pendingIntent = PendingIntent.getBroadcast(
-                context,
-                pediatrician.id.hashCode(),
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-
-            // Only set alarm if the notification time is in the future
-            if (delay > 0) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    alarmManager.setExactAndAllowWhileIdle(
-                        AlarmManager.RTC_WAKEUP,
-                        notificationTime, // Use notificationTime instead of reminderDateTime.time
-                        pendingIntent
-                    )
-                } else {
-                    alarmManager.setExact(
-                        AlarmManager.RTC_WAKEUP,
-                        notificationTime,
-                        pendingIntent
-                    )
-                }
-                Log.d("PediatricianVM", "Alarm set for ${Date(notificationTime)} (1 day before)")
-            }
-        }
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            "pediatrician_visit_reminder_${pediatrician.id}",
+            ExistingWorkPolicy.REPLACE,
+            notificationWork
+        )
     }
 }
