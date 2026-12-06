@@ -4,21 +4,15 @@
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="com.android.vending.BILLING" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <!-- Notification permission - Required for Android 13+ (API 33+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Permissions -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Required for Android 14+ -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -36,30 +30,10 @@
         tools:targetApi="34">
 
         <service
-            android:name=".services.CounterService"
-            android:foregroundServiceType="specialUse"
-            android:exported="false">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="counter" />
-        </service>
-
-        <service
             android:name="com.android.billingclient.api.ProxyBillingActivity"
             android:permission="android.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
             android:exported="false"
             tools:ignore="Instantiatable" />
-
-        <!-- Register the BroadcastReceiver for AlarmManager -->
-        <receiver
-            android:name=".workers.MedicineReminderReceiver"
-            android:enabled="true"
-            android:exported="false" />
-
-        <receiver
-            android:name=".workers.PediatricVisitNotificationReceiver"
-            android:enabled="true"
-            android:exported="false" />
 
         <activity
             android:name=".ui.main.MainActivity"

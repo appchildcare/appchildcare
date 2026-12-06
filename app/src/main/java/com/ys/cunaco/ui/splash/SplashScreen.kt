@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.splash
+package com.yas.cunaco.ui.splash
 
 import android.util.Log
 import androidx.compose.foundation.layout.Box
@@ -11,9 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.viewmodel.LoginViewModel
-import com.ys.cunaco.viewmodel.WizardViewModel
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.viewmodel.LoginViewModel
+import com.yas.cunaco.viewmodel.WizardViewModel
 
 @Composable
 fun SplashScreen(

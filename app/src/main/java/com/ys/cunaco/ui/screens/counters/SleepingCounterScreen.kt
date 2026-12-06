@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.counters
+package com.yas.cunaco.ui.screens.counters
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -29,13 +29,13 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.compose.ui.res.stringResource
-import com.ys.cunaco.R
-import com.ys.cunaco.model.CounterType
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.ui.theme.primaryYellow
-import com.ys.cunaco.ui.theme.secondaryAqua
-import com.ys.cunaco.viewmodel.CounterViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.model.CounterType
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.ui.theme.primaryYellow
+import com.yas.cunaco.ui.theme.secondaryAqua
+import com.yas.cunaco.viewmodel.CounterViewModel
 import java.util.Locale
 
 @RequiresApi(Build.VERSION_CODES.O)

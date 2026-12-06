@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.theme
+package com.yas.cunaco.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

@@ -18,3 +18,4 @@ local.properties
 /app/google-services.json
 *fire
 /.idea/deploymentTargetSelector.xml
+app/release/

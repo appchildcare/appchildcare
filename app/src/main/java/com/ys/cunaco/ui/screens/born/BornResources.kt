@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.born
+package com.yas.cunaco.ui.screens.born
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
@@ -22,9 +22,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.ys.cunaco.R
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.R
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.ui.components.PhdLayoutMenu
 
 
 data class MenuBornItem(val label: String, val description: String, val icon: ImageVector, val route: String,  @DrawableRes val image: Int)

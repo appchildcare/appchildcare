@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.login
+package com.yas.cunaco.ui.login
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.ys.cunaco.R
+import com.yas.cunaco.R
 
 /**
  * Modal con texto legal desplazable (Términos de Uso / Política de Privacidad).

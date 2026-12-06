@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.components
+package com.yas.cunaco.ui.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,7 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
-import com.ys.cunaco.ui.theme.secondaryCream
+import com.yas.cunaco.ui.theme.secondaryCream
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

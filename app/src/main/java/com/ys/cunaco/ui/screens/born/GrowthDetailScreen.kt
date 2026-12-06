@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.born
+package com.yas.cunaco.ui.screens.born
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
@@ -20,14 +20,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.ys.cunaco.R
-import com.ys.cunaco.model.LMS
-import com.ys.cunaco.ui.components.PhdBoldText
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.util.LmsUtils
-import com.ys.cunaco.viewmodel.BabyDataViewModel
-import com.ys.cunaco.viewmodel.GrowthMilestonesViewModel
-import com.ys.cunaco.viewmodel.UserDataViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.model.LMS
+import com.yas.cunaco.ui.components.PhdBoldText
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.util.LmsUtils
+import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.yas.cunaco.viewmodel.GrowthMilestonesViewModel
+import com.yas.cunaco.viewmodel.UserDataViewModel
 
 @Composable
 fun GrowthDetailScreen(navController: NavHostController,

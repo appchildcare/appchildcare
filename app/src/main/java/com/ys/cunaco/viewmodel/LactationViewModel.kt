@@ -1,45 +1,91 @@
-package com.ys.cunaco.viewmodel
+package com.yas.cunaco.viewmodel
 
 import android.content.Context
-import android.content.Intent
-import android.content.SharedPreferences
-import android.os.Build
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.ys.cunaco.model.CounterType
-import com.ys.cunaco.repository.BabyPreferencesRepository
-import com.ys.cunaco.services.CounterService
+import com.yas.cunaco.R
+import com.yas.cunaco.model.CounterType
+import com.yas.cunaco.repository.BabyPreferencesRepository
+import com.ys.cunaco.services.CounterNotification
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.Locale
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class LactationViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val preferencesRepository: BabyPreferencesRepository
 ) : ViewModel() {
+
+    private companion object {
+        const val TAG = "LactationViewModel"
+        const val PREFS = "counter_prefs"
+        // New keys, so they don't collide with the old "counter" / "counter_running"
+        const val KEY_START_TIME = "lactation_start_time_ms"
+        const val KEY_LACTATION_TYPE = "selected_lactation_type"
+    }
+
+    private fun showNotification(startTimeMs: Long) {
+        CounterNotification.show(
+            context = context,
+            startTimeMs = startTimeMs,
+            notificationId = CounterNotification.ID_LACTATION,
+            title = context.getString(R.string.lactation_counter_running)
+        )
+    }
+
     private val auth = FirebaseAuth.getInstance()
+    private val sharedPreferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    private val sharedPreferences = context.getSharedPreferences("counter_prefs", Context.MODE_PRIVATE)
-    private val _counter = MutableStateFlow(sharedPreferences.getInt("counter", 0))
-    val counter: StateFlow<Int> = _counter
+    // Start timestamp in epoch millis; null = not running. Persisted, so it survives
+    // the app being closed or the process being killed.
+    private val _startTimeMs = MutableStateFlow<Long?>(
+        sharedPreferences.getLong(KEY_START_TIME, 0L).takeIf { it > 0L }
+    )
 
-    private val _isRunning = MutableStateFlow(false)
-    val isRunning: StateFlow<Boolean> = _isRunning
+    // Duration of the last finished session (shown while stopped)
+    private val _lastDurationSeconds = MutableStateFlow(0)
+
+    val isRunning: StateFlow<Boolean> = _startTimeMs
+        .map { it != null }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, _startTimeMs.value != null)
+
+    // The ticker only runs while the UI is collecting (screen visible)
+    val counter: StateFlow<Int> = _startTimeMs
+        .flatMapLatest { start ->
+            if (start == null) {
+                _lastDurationSeconds
+            } else {
+                flow {
+                    while (true) {
+                        val elapsedMs = (System.currentTimeMillis() - start).coerceAtLeast(0L)
+                        emit((elapsedMs / 1000).toInt())
+                        delay(1000L - (elapsedMs % 1000L)) // stay aligned to the second
+                    }
+                }
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     private val _selectedLactationType = MutableStateFlow(
-        sharedPreferences.getString("selected_lactation_type", "Leche materna") ?: "Leche materna"
+        sharedPreferences.getString(KEY_LACTATION_TYPE, "Leche materna") ?: "Leche materna"
     )
     val selectedLactationType: StateFlow<String> = _selectedLactationType
 
@@ -48,9 +94,8 @@ class LactationViewModel @Inject constructor(
 
     init {
         observeSelectedBabyFromDataStore()
-        observeCounterChanges()
-        // Load initial running state
-        _isRunning.value = sharedPreferences.getBoolean("counter_running", false)
+        // The notification survives if the app was killed while running; make sure it matches
+        _startTimeMs.value?.let { showNotification(it) }
     }
 
     private fun observeSelectedBabyFromDataStore() {
@@ -59,95 +104,47 @@ class LactationViewModel @Inject constructor(
                 if (savedBabyId != null) {
                     _selectedBaby.value = savedBabyId.toString()
                 } else {
-                    Log.d("LactationViewModel", "Saved baby ID not found in list")
+                    Log.d(TAG, "Saved baby ID not found in list")
                 }
-            }
-        }
-    }
-
-    private fun observeCounterChanges() {
-        viewModelScope.launch {
-            callbackFlow {
-                val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                    when (key) {
-                        "counter" -> {
-                            trySend(sharedPreferences.getInt("counter", 0))
-                        }
-                        "counter_running" -> {
-                            val isRunning = sharedPreferences.getBoolean("counter_running", false)
-                            Log.d("LactationViewModel", "Counter running state changed: $isRunning")
-                        }
-                    }
-                }
-                sharedPreferences.registerOnSharedPreferenceChangeListener(listener)
-                awaitClose {
-                    sharedPreferences.unregisterOnSharedPreferenceChangeListener(listener)
-                }
-            }.collect { newCounter ->
-                _counter.value = newCounter
-                Log.d("LactationViewModel", "Counter updated to: $newCounter")
             }
         }
     }
 
     fun setLactationType(type: String) {
         _selectedLactationType.value = type
-        sharedPreferences.edit().putString("selected_lactation_type", type).apply()
+        sharedPreferences.edit().putString(KEY_LACTATION_TYPE, type).apply()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+    // Same signature as before, so the screen doesn't need changes
     fun startCounter(type: CounterType) {
-        try {
-            val intent = Intent(context, CounterService::class.java).apply {
-                action = "START"
-                putExtra(CounterService.EXTRA_COUNTER_TYPE, type.name)
-            }
-            context.startForegroundService(intent)
+        if (_startTimeMs.value != null) return // already running
 
-            // Update running state
-            _isRunning.value = true
-            sharedPreferences.edit().putBoolean("counter_running", true).apply()
+        val now = System.currentTimeMillis()
+        sharedPreferences.edit().putLong(KEY_START_TIME, now).apply()
+        _lastDurationSeconds.value = 0
+        _startTimeMs.value = now
 
-            // Reset UI counter
-            _counter.value = 0
-        } catch (e: Exception) {
-            Log.e("LactationViewModel", "Error starting counter service", e)
-        }
+        showNotification(now)
     }
 
     fun stopCounter(babyId: String?) {
-        Log.d("CounterViewModel", "Stopping counter service")
+        val start = _startTimeMs.value ?: return
 
-        try {
-            val intent = Intent(context, CounterService::class.java).apply {
-                action = "STOP"
-            }
-            context.startService(intent)
+        // Duration comes from timestamps, not from whatever the UI was last showing
+        val seconds = ((System.currentTimeMillis() - start) / 1000).toInt().coerceAtLeast(0)
 
-            // Save the counter time to Firestore before resetting
-            saveCounterTime(
-                _counter.value,
-                babyId
-            )
+        _lastDurationSeconds.value = seconds
+        _startTimeMs.value = null
+        sharedPreferences.edit().remove(KEY_START_TIME).apply()
 
-            // Update running state
-            _isRunning.value = false
-            sharedPreferences.edit().putBoolean("counter_running", false).apply()
-        } catch (e: Exception) {
-            Log.e("LactationViewModel", "Error stopping counter service", e)
-        }
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        Log.d("LactationViewModel", "ViewModel cleared")
+        CounterNotification.cancel(context, CounterNotification.ID_LACTATION)
+        saveCounterTime(seconds, babyId)
     }
 
     private fun saveCounterTime(counterSeconds: Int, babyId: String?) {
         val formattedTime = formatTime(counterSeconds)
         val timestamp = Timestamp.now()
 
-        // Convert lactation type to the required format
         val lactationType = when (_selectedLactationType.value) {
             "Leche de fórmula" -> "formula"
             else -> "materna"
@@ -173,13 +170,13 @@ class LactationViewModel @Inject constructor(
                 .collection("lactation_counter_time")
                 .add(lactationData)
                 .addOnSuccessListener {
-                    Log.d("LactationViewModel", "Lactation counter saved successfully with type: $lactationType")
+                    Log.d(TAG, "Lactation counter saved successfully with type: $lactationType")
                 }
                 .addOnFailureListener { e ->
-                    Log.e("LactationViewModel", "Error saving lactation counter", e)
+                    Log.e(TAG, "Error saving lactation counter", e)
                 }
         } else {
-            Log.e("LactationViewModel", "UserId or BabyId is null, cannot save lactation data")
+            Log.e(TAG, "BabyId is null, cannot save lactation data")
         }
     }
 
@@ -189,9 +186,9 @@ class LactationViewModel @Inject constructor(
         val remainingSeconds = seconds % 60
 
         return when {
-            hours > 0 -> String.format("%02d:%02d:%02d", hours, minutes, remainingSeconds)
-            minutes > 0 -> String.format("%02d:%02d", minutes, remainingSeconds)
-            else -> String.format("00:%02d", seconds)
+            hours > 0 -> String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, remainingSeconds)
+            minutes > 0 -> String.format(Locale.US, "%02d:%02d", minutes, remainingSeconds)
+            else -> String.format(Locale.US, "00:%02d", seconds)
         }
     }
 }

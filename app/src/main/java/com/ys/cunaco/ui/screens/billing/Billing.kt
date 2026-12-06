@@ -1,128 +1,184 @@
-package com.ys.cunaco.ui.screens.billing
+package com.yas.cunaco.ui.screens.billing
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.util.Log
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import android.os.Handler
-import android.os.Looper
-import androidx.compose.material3.SnackbarHost
-import com.android.billingclient.api.*
-import com.ys.cunaco.ui.main.MainActivity
-import com.ys.cunaco.viewmodel.UserDataViewModel
-import kotlinx.coroutines.launch
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingClientStateListener
+import com.android.billingclient.api.BillingFlowParams
+import com.android.billingclient.api.BillingResult
+import com.android.billingclient.api.ConsumeParams
+import com.android.billingclient.api.PendingPurchasesParams
+import com.android.billingclient.api.ProductDetails
+import com.android.billingclient.api.Purchase
+import com.android.billingclient.api.PurchasesUpdatedListener
+import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
+import com.yas.cunaco.ui.main.MainActivity
+import com.yas.cunaco.viewmodel.UserDataViewModel
+import kotlinx.coroutines.delay
 
-// Billing Screen with Google Play Billing Library Integration
+private const val TAG = "Billing"
+private const val PREMIUM_PRODUCT_ID = "premium"
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 @Composable
 fun BillingScreen() {
     val context = LocalContext.current
-    val activity = context as Activity
-    val scope = rememberCoroutineScope()
-    val userViewModel = UserDataViewModel()
+    val activity = remember(context) { context.findActivity() }
+    val userViewModel: UserDataViewModel = viewModel()
 
     var products by remember { mutableStateOf<List<ProductDetails>>(emptyList()) }
     var purchaseStatus by remember { mutableStateOf("") }
     var debugMessage by remember { mutableStateOf("") }
     var selectedProduct by remember { mutableStateOf<ProductDetails?>(null) }
+    var showMessage by remember { mutableStateOf(false) }
 
     val billingClientState = remember { mutableStateOf<BillingClient?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
-    var showMessage by remember { mutableStateOf(false) }
 
-    // Initialize Billing Listener
-    val purchasesUpdatedListener =
-        PurchasesUpdatedListener { billingResult, purchases ->
-            Log.d("Billing", "Billing Result Code: ${billingResult.responseCode}")
-
-            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
-                for (purchase in purchases) {
-                    Log.d("Billing", "Purchase State: ${purchase.purchaseState}")
-
-                    if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
-                        Log.d("Billing", "Purchase completed: ${purchase.orderId}")
-                        // Consume the purchase
-                        consumePurchase(purchase, billingClientState.value)
-
-                        // Update user role
-                        userViewModel.updateUserRole(
-                            newRole = "born",
-                            onSuccess = {
-                                Log.d("Billing", "User role updated successfully")
-                                showMessage = true },
-                            onFailure = { exception ->
-                                Log.e("Billing", "Failed to update user role: ${exception.message}")
-                            }
-                        )
-                    } else if (purchase.purchaseState == Purchase.PurchaseState.PENDING) {
-                        Log.d("Billing", "Purchase is pending.")
-                    }
-                }
-            } else if (billingResult.responseCode == BillingClient.BillingResponseCode.USER_CANCELED) {
-                Log.d("Billing", "Purchase cancelled by user.")
-            } else {
-                Log.e("Billing", "Purchase failed: ${billingResult.debugMessage}")
+    // Grants the premium role first and only consumes the purchase once the role was saved,
+    // so a failed update never leaves the user with a paid-but-burned purchase.
+    fun grantPremium(purchase: Purchase) {
+        userViewModel.updateUserRole(
+            newRole = "born",
+            onSuccess = {
+                Log.d(TAG, "User role updated successfully")
+                consumePurchase(purchase, billingClientState.value)
+                showMessage = true
+            },
+            onFailure = { exception ->
+                Log.e(TAG, "Failed to update user role: ${exception.message}")
             }
-        }
+        )
+    }
 
-    if (showMessage) {
-        LaunchedEffect(Unit) {
-            snackbarHostState.showSnackbar("Pago exitoso! Redireccionando..")
-            Handler(Looper.getMainLooper()).postDelayed({
-                val intent = Intent(context, MainActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                context.startActivity(intent)
-            }, 2000) // Delay for 2 seconds before navigating
+    fun handlePurchase(purchase: Purchase) {
+        when (purchase.purchaseState) {
+            Purchase.PurchaseState.PURCHASED -> {
+                Log.d(TAG, "Purchase completed: ${purchase.orderId}")
+                grantPremium(purchase)
+            }
+            Purchase.PurchaseState.PENDING -> Log.d(TAG, "Purchase is pending.")
+            else -> Log.d(TAG, "Purchase state: ${purchase.purchaseState}")
         }
     }
 
-    SnackbarHost(hostState = snackbarHostState)
+    // Listener is created once, not on every recomposition
+    val purchasesUpdatedListener = remember {
+        PurchasesUpdatedListener { billingResult, purchases ->
+            Log.d(TAG, "Billing Result Code: ${billingResult.responseCode}")
+
+            when (billingResult.responseCode) {
+                BillingClient.BillingResponseCode.OK -> {
+                    purchases?.forEach { handlePurchase(it) }
+                }
+                BillingClient.BillingResponseCode.USER_CANCELED -> {
+                    Log.d(TAG, "Purchase cancelled by user.")
+                }
+                else -> {
+                    Log.e(TAG, "Purchase failed: ${billingResult.debugMessage}")
+                    purchaseStatus = "Error en la compra: ${billingResult.debugMessage}"
+                }
+            }
+        }
+    }
+
+    // Success message + redirect
+    LaunchedEffect(showMessage) {
+        if (showMessage) {
+            snackbarHostState.showSnackbar("Pago exitoso! Redireccionando..")
+        }
+    }
+    LaunchedEffect(showMessage) {
+        if (showMessage) {
+            delay(2000)
+            val intent = Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            context.startActivity(intent)
+        }
+    }
 
     // Initialize Billing Client
     LaunchedEffect(Unit) {
         val billingClient = BillingClient.newBuilder(context)
             .setListener(purchasesUpdatedListener)
-            .enablePendingPurchases()
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder()
+                    .enableOneTimeProducts() // "premium" is an INAPP product
+                    .build()
+            )
             .build()
 
         billingClientState.value = billingClient
 
         billingClient.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(billingResult: BillingResult) {
-                if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                    queryExistingPurchases(billingClient)
+                if (billingResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                    debugMessage = "Billing setup failed: ${billingResult.debugMessage}"
+                    return
+                }
 
-                    // 🔥 Force fresh data by invalidating cache
-//                    billingClient.invalidate()
+                // Handle purchases that were interrupted or completed outside the app
+                queryExistingPurchases(billingClient) { purchase -> handlePurchase(purchase) }
 
-                    val queryProductParams = QueryProductDetailsParams.newBuilder()
-                        .setProductList(
-                            listOf(
-                                QueryProductDetailsParams.Product.newBuilder()
-                                    .setProductId("premium")
-                                    .setProductType(BillingClient.ProductType.INAPP)
-                                    .build()
-                            )
+                val queryProductParams = QueryProductDetailsParams.newBuilder()
+                    .setProductList(
+                        listOf(
+                            QueryProductDetailsParams.Product.newBuilder()
+                                .setProductId(PREMIUM_PRODUCT_ID)
+                                .setProductType(BillingClient.ProductType.INAPP)
+                                .build()
                         )
-                        .build()
+                    )
+                    .build()
 
-                    billingClient.queryProductDetailsAsync(queryProductParams) { result, productList ->
-                        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                            scope.launch {
-                                products = productList
-                            }
+                // The callback now returns QueryProductDetailsResult, not a List
+                billingClient.queryProductDetailsAsync(queryProductParams) { result, queryResult ->
+                    if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                        products = queryResult.productDetailsList.orEmpty()
+
+                        queryResult.unfetchedProductList.orEmpty().forEach {
+                            Log.w(TAG, "Unfetched product: ${it.productId}, status=${it.statusCode}")
                         }
+                    } else {
+                        debugMessage = "Query failed: ${result.debugMessage}"
                     }
                 }
             }
@@ -133,84 +189,119 @@ fun BillingScreen() {
         })
     }
 
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = debugMessage, color = MaterialTheme.colorScheme.error)
-
-        if (products.isEmpty()) {
-            CircularProgressIndicator()
-        } else {
-            products.forEach { productDetails ->
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(8.dp).clickable {
-                        selectedProduct = productDetails
-                    }
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(text = productDetails.name, style = MaterialTheme.typography.titleLarge)
-                        Text(text = "Price: ${productDetails.oneTimePurchaseOfferDetails?.formattedPrice ?: "N/A"}")
-                    }
-                }
-            }
+    // Release the connection when the screen leaves composition
+    DisposableEffect(Unit) {
+        onDispose {
+            billingClientState.value?.endConnection()
+            billingClientState.value = null
         }
+    }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = {
-                selectedProduct?.let { product ->
-                    val productDetailsParamsList = listOf(
-                        BillingFlowParams.ProductDetailsParams.newBuilder()
-                            .setProductDetails(product)
-                            .build()
-                    )
-
-                    val billingFlowParams = BillingFlowParams.newBuilder()
-                        .setProductDetailsParamsList(productDetailsParamsList)
-                        .build()
-
-                    billingClientState.value?.launchBillingFlow(activity, billingFlowParams)
-                } ?: run {
-                    purchaseStatus = "Por favor seleccione una opción"
-                }
-            },
-            enabled = selectedProduct != null,
-            modifier = Modifier.fillMaxWidth()
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Pagar opción Premium")
+            if (debugMessage.isNotEmpty()) {
+                Text(text = debugMessage, color = MaterialTheme.colorScheme.error)
+            }
+
+            if (products.isEmpty()) {
+                CircularProgressIndicator()
+            } else {
+                products.forEach { productDetails ->
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(8.dp)
+                            .clickable { selectedProduct = productDetails }
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(
+                                text = productDetails.name,
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                            Text(
+                                text = "Price: ${
+                                    productDetails.oneTimePurchaseOfferDetails?.formattedPrice ?: "N/A"
+                                }"
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(
+                onClick = {
+                    val product = selectedProduct
+                    val client = billingClientState.value
+                    if (product == null) {
+                        purchaseStatus = "Por favor seleccione una opción"
+                    } else if (client == null || activity == null) {
+                        purchaseStatus = "El servicio de pagos no está disponible"
+                    } else {
+                        val productDetailsParamsList = listOf(
+                            BillingFlowParams.ProductDetailsParams.newBuilder()
+                                .setProductDetails(product)
+                                .build()
+                        )
+                        val billingFlowParams = BillingFlowParams.newBuilder()
+                            .setProductDetailsParamsList(productDetailsParamsList)
+                            .build()
+
+                        val result = client.launchBillingFlow(activity, billingFlowParams)
+                        if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+                            purchaseStatus = "No se pudo iniciar el pago: ${result.debugMessage}"
+                        }
+                    }
+                },
+                enabled = selectedProduct != null,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Pagar opción Premium")
+            }
+
+            if (purchaseStatus.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(text = purchaseStatus, color = MaterialTheme.colorScheme.error)
+            }
         }
 
-        if (purchaseStatus.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(text = purchaseStatus, color = MaterialTheme.colorScheme.error)
-        }
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
 }
 
-// Function to Consume the Purchase
+// Consume the purchase (allows buying it again). Call only after the benefit was granted.
 fun consumePurchase(purchase: Purchase, billingClient: BillingClient?) {
-    billingClient?.let {
-        val consumeParams =
-            ConsumeParams.newBuilder()
-                .setPurchaseToken(purchase.purchaseToken)
-                .build()
+    billingClient?.let { client ->
+        val consumeParams = ConsumeParams.newBuilder()
+            .setPurchaseToken(purchase.purchaseToken)
+            .build()
 
-        it.consumeAsync(consumeParams) { billingResult, purchaseToken ->
+        client.consumeAsync(consumeParams) { billingResult, purchaseToken ->
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                println("Pago exitoso: $purchaseToken")
+                Log.d(TAG, "Purchase consumed: $purchaseToken")
             } else {
-                println("Error en el pago: ${billingResult.debugMessage}")
+                Log.e(TAG, "Consume failed: ${billingResult.debugMessage}")
             }
         }
     }
 }
 
-
-// Function to Query and Consume Existing Purchases
-fun queryExistingPurchases(billingClient: BillingClient) {
+// Query existing purchases and hand each one to the caller (grant, then consume).
+// Pending purchases are passed through too; handlePurchase ignores them until PURCHASED.
+fun queryExistingPurchases(
+    billingClient: BillingClient,
+    onPurchase: (Purchase) -> Unit
+) {
     val params = QueryPurchasesParams.newBuilder()
         .setProductType(BillingClient.ProductType.INAPP)
         .build()
@@ -218,9 +309,11 @@ fun queryExistingPurchases(billingClient: BillingClient) {
     billingClient.queryPurchasesAsync(params) { billingResult, purchases ->
         if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
             for (purchase in purchases) {
-                Log.d("Billing", "Existing Purchase: ${purchase.purchaseToken}")
-                consumePurchase(purchase, billingClient)
+                Log.d(TAG, "Existing purchase: ${purchase.purchaseToken}")
+                onPurchase(purchase)
             }
+        } else {
+            Log.e(TAG, "Query purchases failed: ${billingResult.debugMessage}")
         }
     }
 }

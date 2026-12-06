@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.born
+package com.yas.cunaco.ui.screens.born
 
 import android.os.Build
 import android.util.Log
@@ -30,22 +30,22 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
-import com.ys.cunaco.R
-import com.ys.cunaco.navigation.NavRoutes
-import com.ys.cunaco.navigation.NavRoutes.BORN_HEAD_CIRCUMFERENCE_CHART_DETAILS
-import com.ys.cunaco.navigation.NavRoutes.BORN_HEIGHT_WEIGHT_CHART_DETAILS
-import com.ys.cunaco.navigation.NavRoutes.BORN_RESOURCES
-import com.ys.cunaco.navigation.NavRoutes.BORN_WEIGHT_CHART_DETAILS
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.ui.theme.primaryGray
-import com.ys.cunaco.ui.theme.primaryTeal
-import com.ys.cunaco.ui.theme.secondaryAqua
-import com.ys.cunaco.ui.theme.secondaryCream
-import com.ys.cunaco.viewmodel.BabyAge
-import com.ys.cunaco.viewmodel.BabyDataViewModel
-import com.ys.cunaco.viewmodel.BabyProfile
-import com.ys.cunaco.viewmodel.GrowthMilestonesViewModel
-import com.ys.cunaco.viewmodel.UserDataViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.navigation.NavRoutes
+import com.yas.cunaco.navigation.NavRoutes.BORN_HEAD_CIRCUMFERENCE_CHART_DETAILS
+import com.yas.cunaco.navigation.NavRoutes.BORN_HEIGHT_WEIGHT_CHART_DETAILS
+import com.yas.cunaco.navigation.NavRoutes.BORN_RESOURCES
+import com.yas.cunaco.navigation.NavRoutes.BORN_WEIGHT_CHART_DETAILS
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.ui.theme.primaryGray
+import com.yas.cunaco.ui.theme.primaryTeal
+import com.yas.cunaco.ui.theme.secondaryAqua
+import com.yas.cunaco.ui.theme.secondaryCream
+import com.yas.cunaco.viewmodel.BabyAge
+import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.yas.cunaco.viewmodel.BabyProfile
+import com.yas.cunaco.viewmodel.GrowthMilestonesViewModel
+import com.yas.cunaco.viewmodel.UserDataViewModel
 
 // Pastel tones sampled from the reference design
 private val cardMint = Color(0xFF9FE3D0)

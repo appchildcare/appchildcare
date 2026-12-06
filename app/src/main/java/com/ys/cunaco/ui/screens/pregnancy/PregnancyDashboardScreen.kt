@@ -1,4 +1,4 @@
-package com.ys.cunaco.ui.screens.pregnancy
+package com.yas.cunaco.ui.screens.pregnancy
 
 import PregnancyViewModel
 import android.os.Build
@@ -23,9 +23,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.ys.cunaco.R
-import com.ys.cunaco.ui.components.PhdLayoutMenu
-import com.ys.cunaco.viewmodel.UserDataViewModel
+import com.yas.cunaco.R
+import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.yas.cunaco.viewmodel.UserDataViewModel
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
