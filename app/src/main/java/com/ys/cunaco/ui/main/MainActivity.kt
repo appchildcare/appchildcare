@@ -20,7 +20,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.rememberNavController
 import com.yas.cunaco.navigation.NavGraph
 import com.yas.cunaco.ui.theme.PhdmamaTheme
-import com.yas.cunaco.utils.BatteryOptimizationHelper
 import com.yas.cunaco.utils.NotificationPermissionHelper
 import com.yas.cunaco.viewmodel.BabyDataViewModel
 import com.yas.cunaco.viewmodel.LoginViewModel
@@ -50,9 +49,6 @@ class MainActivity : ComponentActivity() {
 
         // Request notification permission if needed
         requestNotificationPermission()
-
-        // Check battery optimization after a short delay to let the UI load
-        checkBatteryOptimization()
 
         // Also check notification permissions
         checkNotificationPermissions()
@@ -109,15 +105,6 @@ class MainActivity : ComponentActivity() {
                 ) != PackageManager.PERMISSION_GRANTED
             ) {
                 requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
-    }
-
-    private fun checkBatteryOptimization() {
-        // Check after a delay to ensure the activity is fully loaded
-        window.decorView.post {
-            if (!BatteryOptimizationHelper.isIgnoringBatteryOptimizations(this)) {
-                BatteryOptimizationHelper.requestDisableBatteryOptimization(this)
             }
         }
     }
