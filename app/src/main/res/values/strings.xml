@@ -270,25 +270,6 @@
     <string name="notif_instructions_oneplus">OnePlus (OxygenOS):\n1. Settings → Apps and notifications\n2. %1$s → Notifications → Show notifications (ON)</string>
     <string name="notif_instructions_general">General steps:\n1. Go to your device Settings\n2. Look for \'Apps\'\n3. Find \'%1$s\'\n4. Tap \'Notifications\'\n5. Turn on \'Allow notifications\'\n6. Make sure \'%2$s\' is enabled</string>
 
-    <!-- Battery optimization helper -->
-    <string name="battery_opt_title">Battery optimization</string>
-    <string name="battery_opt_message">For the counter to work properly in the background, you need to turn off battery optimization for this app.\n\nThis will let the counter keep running when you close the app.</string>
-    <string name="battery_opt_later">Later</string>
-    <string name="battery_opt_configure">Configure</string>
-
-    <string name="battery_opt_manufacturer_title">Battery settings</string>
-    <string name="battery_opt_manufacturer_message">For the counter to work properly:\n\n1. Turn off battery optimization\n2. %1$s\n\nDo you want to open the settings now?</string>
-    <string name="battery_opt_yes">Yes</string>
-    <string name="battery_opt_no">No</string>
-
-    <string name="battery_opt_instructions_xiaomi">On MIUI: Go to Settings > Apps > Manage apps > %1$s > Battery saver > No restrictions</string>
-    <string name="battery_opt_instructions_huawei">On EMUI: Go to Settings > Apps > %1$s > Battery > Auto-launch (turn on)</string>
-    <string name="battery_opt_instructions_oppo">On ColorOS: Go to Settings > Battery > Power optimization > %1$s > Turn off</string>
-    <string name="battery_opt_instructions_vivo">On FunTouch: Go to Settings > Battery > Power management > %1$s > Turn off</string>
-    <string name="battery_opt_instructions_oneplus">On OxygenOS: Go to Settings > Battery > Battery optimization > %1$s > Don\'t optimize</string>
-    <string name="battery_opt_instructions_samsung">On One UI: Go to Settings > Device care > Battery > More options > Optimize battery usage > %1$s > Turn off</string>
-    <string name="battery_opt_instructions_general">Look in your battery settings for the option to turn off optimization for this app</string>
-
     <!-- Poop diary / report screen -->
     <string name="poop_diary_title">Poop report</string>
     <string name="poop_diary_report_button">Report</string>
