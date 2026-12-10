@@ -23,7 +23,6 @@ import com.yas.cunaco.ui.screens.born.GrowthMilestonesScreen
 import com.yas.cunaco.ui.screens.born.VaccineScreen
 import com.yas.cunaco.ui.screens.pregnancy.PregnancyDashboardScreen
 import com.yas.cunaco.ui.screens.born.BornResourcesLeaveHome
-import com.yas.cunaco.ui.screens.born.GrowthDetailScreen
 import com.yas.cunaco.ui.screens.born.charts.HeadCircumferenceDetailScreen
 import com.yas.cunaco.ui.screens.born.charts.HeightLengthDetailScreen
 import com.yas.cunaco.ui.screens.born.charts.WeightDetailScreen
@@ -305,9 +304,6 @@ fun NavGraph(navController: NavHostController, startDestination: String = NavRou
             }
             composable(NavRoutes.BORN_GROWTHMILESTONES) {
                 GrowthMilestonesScreen(navController = navController,  openDrawer = openDrawer, babyId = babyId)
-            }
-            composable(NavRoutes.BORN_GROW_CHART_DETAILS) {
-                GrowthDetailScreen(navController = navController, growthMilestonesViewModel, openDrawer = openDrawer, babyId = babyId)
             }
             composable(NavRoutes.BORN_HEAD_CIRCUMFERENCE_CHART_DETAILS) {
                 HeadCircumferenceDetailScreen(navController = navController, growthMilestonesViewModel, openDrawer = openDrawer, babyId = babyId)
