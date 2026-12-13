@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.pediatrician
+package com.cu.cunaco.ui.screens.pediatrician
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -25,17 +25,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
-import com.yas.cunaco.R
-import com.yas.cunaco.ui.components.PhdBoldText
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.model.Question
-import com.yas.cunaco.ui.components.EditableField
-import com.yas.cunaco.ui.components.PhdGenericCardList
-import com.yas.cunaco.ui.components.PhdEditItemDialog
-import com.yas.cunaco.ui.components.PhdLabelText
-import com.yas.cunaco.ui.components.PhdNormalText
-import com.yas.cunaco.ui.components.PhdSubtitle
-import com.yas.cunaco.viewmodel.QuestionsAndAnswersViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.ui.components.PhdBoldText
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.model.Question
+import com.cu.cunaco.ui.components.EditableField
+import com.cu.cunaco.ui.components.PhdGenericCardList
+import com.cu.cunaco.ui.components.PhdEditItemDialog
+import com.cu.cunaco.ui.components.PhdLabelText
+import com.cu.cunaco.ui.components.PhdNormalText
+import com.cu.cunaco.ui.components.PhdSubtitle
+import com.cu.cunaco.viewmodel.QuestionsAndAnswersViewModel
 
 @Composable
 fun PediatricianQuestionsScreen(

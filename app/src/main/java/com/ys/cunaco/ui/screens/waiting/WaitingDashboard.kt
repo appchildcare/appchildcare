@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.waiting
+package com.cu.cunaco.ui.screens.waiting
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.viewmodel.BornDashboardViewModel
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.viewmodel.BornDashboardViewModel
 
 @Composable
 fun WaitingDashboardScreen(

@@ -1,4 +1,4 @@
-package com.ys.cunaco.services
+package com.cu.cunaco.services
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -12,8 +12,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.yas.cunaco.R
-import com.yas.cunaco.ui.main.MainActivity
+import com.cu.cunaco.R
+import com.cu.cunaco.ui.main.MainActivity
 
 // import your own: R, MainActivity
 

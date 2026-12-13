@@ -14,10 +14,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.navigation.NavRoutes
-import com.yas.cunaco.ui.components.custom.LegendItem
-import com.yas.cunaco.ui.theme.primaryGray
-import com.yas.cunaco.viewmodel.GrowthMilestonesViewModel
+import com.cu.cunaco.navigation.NavRoutes
+import com.cu.cunaco.ui.components.custom.LegendItem
+import com.cu.cunaco.ui.theme.primaryGray
+import com.cu.cunaco.viewmodel.GrowthMilestonesViewModel
 
 @Composable
 fun HeightLengthChartCard(

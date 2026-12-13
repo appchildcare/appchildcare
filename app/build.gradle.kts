@@ -9,11 +9,11 @@ plugins {
 }
 
 android {
-    namespace = "com.yas.cunaco"
+    namespace = "com.cu.cunaco"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.yas.cunaco"
+        applicationId = "com.cu.cunaco"
         minSdk = 24
         targetSdk = 36
         versionCode = 4

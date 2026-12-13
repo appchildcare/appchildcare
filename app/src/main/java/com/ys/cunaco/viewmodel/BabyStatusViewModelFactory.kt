@@ -1,6 +1,6 @@
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.yas.cunaco.viewmodel.BabyStatusViewModel
+import com.cu.cunaco.viewmodel.BabyStatusViewModel
 
 class BabyStatusViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.born
+package com.cu.cunaco.ui.screens.born
 
 import android.util.Log
 import androidx.compose.foundation.layout.Box
@@ -27,10 +27,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.viewmodel.ChecklistItem
-import com.yas.cunaco.viewmodel.LoginViewModel
-import com.yas.cunaco.viewmodel.UserDataViewModel
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.viewmodel.ChecklistItem
+import com.cu.cunaco.viewmodel.LoginViewModel
+import com.cu.cunaco.viewmodel.UserDataViewModel
 
 @Composable
 fun BornResourcesLeaveHome(navController: NavController, openDrawer: () -> Unit) {

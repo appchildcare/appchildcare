@@ -1,4 +1,4 @@
-package com.yas.cunaco.model
+package com.cu.cunaco.model
 
 data class LMSHeadCircumference(
     val week: Int,

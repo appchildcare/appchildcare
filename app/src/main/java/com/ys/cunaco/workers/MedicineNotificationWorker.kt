@@ -1,4 +1,4 @@
-package com.yas.cunaco.workers
+package com.cu.cunaco.workers
 
 import android.Manifest
 import android.app.NotificationChannel

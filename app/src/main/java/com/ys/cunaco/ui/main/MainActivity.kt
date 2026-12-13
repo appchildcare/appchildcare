@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.main
+package com.cu.cunaco.ui.main
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -18,11 +18,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.rememberNavController
-import com.yas.cunaco.navigation.NavGraph
-import com.yas.cunaco.ui.theme.PhdmamaTheme
-import com.yas.cunaco.utils.NotificationPermissionHelper
-import com.yas.cunaco.viewmodel.BabyDataViewModel
-import com.yas.cunaco.viewmodel.LoginViewModel
+import com.cu.cunaco.navigation.NavGraph
+import com.cu.cunaco.ui.theme.PhdmamaTheme
+import com.cu.cunaco.utils.NotificationPermissionHelper
+import com.cu.cunaco.viewmodel.BabyDataViewModel
+import com.cu.cunaco.viewmodel.LoginViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 

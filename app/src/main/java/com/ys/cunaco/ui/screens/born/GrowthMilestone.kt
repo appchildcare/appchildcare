@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.born
+package com.cu.cunaco.ui.screens.born
 
 import android.util.Log
 import android.widget.NumberPicker
@@ -18,9 +18,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.R
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.viewmodel.GrowthMilestonesViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.viewmodel.GrowthMilestonesViewModel
 
 
 @Composable

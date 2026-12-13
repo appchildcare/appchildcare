@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.born
+package com.cu.cunaco.ui.screens.born
 
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
@@ -39,17 +39,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.yas.cunaco.R
-import com.yas.cunaco.model.Vaccine
-import com.yas.cunaco.ui.components.EditableField
-import com.yas.cunaco.ui.components.PhdBoldText
-import com.yas.cunaco.ui.components.PhdButtons
-import com.yas.cunaco.ui.components.PhdEditItemDialog
-import com.yas.cunaco.ui.components.PhdGenericCardList
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.ui.components.PhdSubtitle
-import com.yas.cunaco.ui.components.PhdTextField
-import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.model.Vaccine
+import com.cu.cunaco.ui.components.EditableField
+import com.cu.cunaco.ui.components.PhdBoldText
+import com.cu.cunaco.ui.components.PhdButtons
+import com.cu.cunaco.ui.components.PhdEditItemDialog
+import com.cu.cunaco.ui.components.PhdGenericCardList
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.ui.components.PhdSubtitle
+import com.cu.cunaco.ui.components.PhdTextField
+import com.cu.cunaco.viewmodel.BabyDataViewModel
 import java.util.Calendar
 
 

@@ -1,15 +1,15 @@
-package com.yas.cunaco.viewmodel
+package com.cu.cunaco.viewmodel
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.yas.cunaco.model.PoopColor
-import com.yas.cunaco.model.PoopRecord
-import com.yas.cunaco.model.PoopSize
-import com.yas.cunaco.model.PoopTexture
-import com.yas.cunaco.repository.BabyPreferencesRepository
+import com.cu.cunaco.model.PoopColor
+import com.cu.cunaco.model.PoopRecord
+import com.cu.cunaco.model.PoopSize
+import com.cu.cunaco.model.PoopTexture
+import com.cu.cunaco.repository.BabyPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

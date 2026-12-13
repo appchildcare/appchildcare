@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.medicine
+package com.cu.cunaco.ui.screens.medicine
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -45,15 +45,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavHostController
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.yas.cunaco.R
-import com.yas.cunaco.model.MedicineRecord
-import com.yas.cunaco.ui.components.PhdBoldText
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.ui.components.PhdGenericCardList
-import com.yas.cunaco.ui.components.PhdLabelText
-import com.yas.cunaco.ui.components.PhdNormalText
-import com.yas.cunaco.ui.components.PhdSubtitle
-import com.yas.cunaco.viewmodel.MedicineRegistrationViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.model.MedicineRecord
+import com.cu.cunaco.ui.components.PhdBoldText
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.ui.components.PhdGenericCardList
+import com.cu.cunaco.ui.components.PhdLabelText
+import com.cu.cunaco.ui.components.PhdNormalText
+import com.cu.cunaco.ui.components.PhdSubtitle
+import com.cu.cunaco.viewmodel.MedicineRegistrationViewModel
 
 @RequiresApi(Build.VERSION_CODES.Q)
 @Composable

@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.main
+package com.cu.cunaco.ui.main
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -6,7 +6,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.ui.platform.LocalContext
-import com.yas.cunaco.R
+import com.cu.cunaco.R
 
 @Composable
 fun ExitAppCard(onSignOutClick: () -> Unit) {

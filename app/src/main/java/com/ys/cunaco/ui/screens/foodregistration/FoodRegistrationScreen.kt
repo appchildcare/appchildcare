@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.foodregistration
+package com.cu.cunaco.ui.screens.foodregistration
 
 import android.os.Build
 import android.util.Log
@@ -37,18 +37,18 @@ import androidx.navigation.NavHostController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.yas.cunaco.R
-import com.yas.cunaco.model.FoodReaction
-import com.yas.cunaco.ui.components.EditableField
-import com.yas.cunaco.ui.components.PhdBoldText
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.ui.theme.secondaryCream
-import com.yas.cunaco.ui.components.PhdGenericCardList
-import com.yas.cunaco.ui.components.PhdEditItemDialog
-import com.yas.cunaco.ui.components.PhdLabelText
-import com.yas.cunaco.ui.components.PhdNormalText
-import com.yas.cunaco.ui.components.PhdSubtitle
-import com.yas.cunaco.viewmodel.FoodRegistrationViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.model.FoodReaction
+import com.cu.cunaco.ui.components.EditableField
+import com.cu.cunaco.ui.components.PhdBoldText
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.ui.theme.secondaryCream
+import com.cu.cunaco.ui.components.PhdGenericCardList
+import com.cu.cunaco.ui.components.PhdEditItemDialog
+import com.cu.cunaco.ui.components.PhdLabelText
+import com.cu.cunaco.ui.components.PhdNormalText
+import com.cu.cunaco.ui.components.PhdSubtitle
+import com.cu.cunaco.viewmodel.FoodRegistrationViewModel
 
 @RequiresApi(Build.VERSION_CODES.Q)
 @Composable

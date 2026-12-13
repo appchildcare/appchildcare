@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.emergency
+package com.cu.cunaco.ui.screens.emergency
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.ui.components.PhdLayoutMenu
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

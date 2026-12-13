@@ -1,7 +1,7 @@
-package com.yas.cunaco.datastore
+package com.cu.cunaco.datastore
 
 import com.google.firebase.Firebase
-import com.yas.cunaco.model.PoopRecord
+import com.cu.cunaco.model.PoopRecord
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.QuerySnapshot
 import com.google.firebase.firestore.firestore

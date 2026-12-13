@@ -1,4 +1,4 @@
-package com.yas.cunaco.model
+package com.cu.cunaco.model
 
 data class Question(
     val id: String = "",

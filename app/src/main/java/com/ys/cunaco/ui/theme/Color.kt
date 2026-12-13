@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.theme
+package com.cu.cunaco.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

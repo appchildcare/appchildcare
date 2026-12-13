@@ -1,4 +1,4 @@
-package com.yas.cunaco.services
+package com.cu.cunaco.services
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -10,9 +10,9 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.nativeCanvas
-import com.yas.cunaco.model.LMS
-import com.yas.cunaco.util.LmsUtils
-import com.yas.cunaco.viewmodel.GrowthRecord
+import com.cu.cunaco.model.LMS
+import com.cu.cunaco.util.LmsUtils
+import com.cu.cunaco.viewmodel.GrowthRecord
 
 class GraphicWeightChartRenderer {
     // ── Eje Y fijo (solo etiquetas Y + título "Peso (kg)") ───────────────────

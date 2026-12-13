@@ -1,5 +1,5 @@
 
-package com.yas.cunaco.ui.screens.wizard.alreadyborn
+package com.cu.cunaco.ui.screens.wizard.alreadyborn
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -9,8 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.navigation.NavRoutes
-import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.cu.cunaco.navigation.NavRoutes
+import com.cu.cunaco.viewmodel.BabyDataViewModel
 
 @Composable
 fun BabyAPGARScreen(navController: NavHostController, viewModel: BabyDataViewModel = viewModel()) {

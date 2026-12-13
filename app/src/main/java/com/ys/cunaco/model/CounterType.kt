@@ -1,7 +1,7 @@
-package com.yas.cunaco.model
+package com.cu.cunaco.model
 
 import androidx.annotation.StringRes
-import com.yas.cunaco.R
+import com.cu.cunaco.R
 
 enum class CounterType(@StringRes val titleRes: Int) {
     SLEEP(R.string.counter_notification_title_sleep),

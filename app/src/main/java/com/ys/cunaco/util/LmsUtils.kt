@@ -1,9 +1,9 @@
-package com.yas.cunaco.util
+package com.cu.cunaco.util
 
-import com.yas.cunaco.model.LMS
-import com.yas.cunaco.model.LMSHeadCircumference
-import com.yas.cunaco.model.LMSHeightLength
-import com.yas.cunaco.model.LMSHeightWeight
+import com.cu.cunaco.model.LMS
+import com.cu.cunaco.model.LMSHeadCircumference
+import com.cu.cunaco.model.LMSHeightLength
+import com.cu.cunaco.model.LMSHeightWeight
 
 object LmsUtils {
 

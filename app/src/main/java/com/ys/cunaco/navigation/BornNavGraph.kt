@@ -1,10 +1,10 @@
-package com.yas.cunaco.navigation
+package com.cu.cunaco.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.yas.cunaco.viewmodel.BabyDataViewModel
+import com.cu.cunaco.viewmodel.BabyDataViewModel
 
 // TODO: remove unused nav graph
 @Composable

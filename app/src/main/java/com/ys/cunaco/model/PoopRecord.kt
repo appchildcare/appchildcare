@@ -1,4 +1,4 @@
-package com.yas.cunaco.model
+package com.cu.cunaco.model
 
 import java.time.LocalDate
 

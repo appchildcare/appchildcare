@@ -1,4 +1,4 @@
-package com.yas.cunaco.navigation
+package com.cu.cunaco.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
