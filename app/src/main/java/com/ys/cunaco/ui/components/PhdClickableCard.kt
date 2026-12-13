@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.components
+package com.cu.cunaco.ui.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image

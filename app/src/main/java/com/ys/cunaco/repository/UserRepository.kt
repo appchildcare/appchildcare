@@ -1,9 +1,9 @@
-package com.yas.cunaco.repository
+package com.cu.cunaco.repository
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
-import com.yas.cunaco.model.User
+import com.cu.cunaco.model.User
 import kotlinx.coroutines.tasks.await
 
 class UserRepository() {

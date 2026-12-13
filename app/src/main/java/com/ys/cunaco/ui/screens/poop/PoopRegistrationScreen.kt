@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.poop
+package com.cu.cunaco.ui.screens.poop
 
 import android.app.TimePickerDialog
 import android.util.Log
@@ -58,14 +58,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.compose.ui.res.stringResource
 import java.util.Locale
-import com.yas.cunaco.R
-import com.yas.cunaco.model.PoopColor
-import com.yas.cunaco.model.PoopSize
-import com.yas.cunaco.model.PoopTexture
-import com.yas.cunaco.ui.components.AppChildAlert
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.ui.theme.secondaryCream
-import com.yas.cunaco.viewmodel.PoopRegistrationViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.model.PoopColor
+import com.cu.cunaco.model.PoopSize
+import com.cu.cunaco.model.PoopTexture
+import com.cu.cunaco.ui.components.AppChildAlert
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.ui.theme.secondaryCream
+import com.cu.cunaco.viewmodel.PoopRegistrationViewModel
 import java.util.Calendar
 
 @Composable

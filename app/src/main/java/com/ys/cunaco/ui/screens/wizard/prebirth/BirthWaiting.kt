@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.wizard.prebirth
+package com.cu.cunaco.ui.screens.wizard.prebirth
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
@@ -9,8 +9,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.navigation.NavRoutes
-import com.yas.cunaco.viewmodel.WizardViewModel
+import com.cu.cunaco.navigation.NavRoutes
+import com.cu.cunaco.viewmodel.WizardViewModel
 
 @Composable
 fun BirthWaitingScreen(

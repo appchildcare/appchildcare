@@ -263,7 +263,7 @@
     <string name="notif_instructions_oppo">Oppo (ColorOS):\n1. Configuración → Notificaciones y barra de estado\n2. Administrar notificaciones → %1$s\n3. Permitir notificaciones (ON)</string>
     <string name="notif_instructions_vivo">Vivo (FunTouch):\n1. Configuración → Notificaciones y barra de estado\n2. %1$s → Permitir notificaciones (ON)</string>
     <string name="notif_instructions_oneplus">OnePlus (OxygenOS):\n1. Configuración → Aplicaciones y notificaciones\n2. %1$s → Notificaciones → Mostrar notificaciones (ON)</string>
-    <string name="notif_instructions_general">Pasos generales:\n1. Ve a Configuración de tu dispositivo\n2. Busca \'Aplicaciones\' o \'Apps\'\n3. Encuentra \'%1$s\'\n4. Toca en \'Notificaciones\'\n5. Activa \'Permitir notificaciones\'\n6. Asegúrate que \'%2$s\' esté habilitado</string>
+    <string name="notif_instructions_general">Pasos generales:\n1. Ve a Configuración de tu dispositivo\n2. Busca \'Aplicaciones\' o \'Apps\'\n3. Encuentra \'%1$s\'\n4. Toca en \'Notificaciones\'\n5. Activa \'Permitir notificaciones\'</string>
 
     <!-- Poop diary / report screen -->
     <string name="poop_diary_title">Reporte de popos</string>

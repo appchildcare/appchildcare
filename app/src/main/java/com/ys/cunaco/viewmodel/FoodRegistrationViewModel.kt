@@ -1,4 +1,4 @@
-package com.yas.cunaco.viewmodel
+package com.cu.cunaco.viewmodel
 
 import android.content.ContentValues
 import android.content.Context
@@ -22,10 +22,10 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import com.yas.cunaco.R
-import com.yas.cunaco.model.FoodReaction
-import com.yas.cunaco.repository.BabyPreferencesRepository
-import com.yas.cunaco.util.DateUtil
+import com.cu.cunaco.R
+import com.cu.cunaco.model.FoodReaction
+import com.cu.cunaco.repository.BabyPreferencesRepository
+import com.cu.cunaco.util.DateUtil
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

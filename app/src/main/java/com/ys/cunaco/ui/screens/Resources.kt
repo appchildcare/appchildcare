@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens
+package com.cu.cunaco.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -45,8 +45,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.viewmodel.CheckItemsViewModel
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.viewmodel.CheckItemsViewModel
 
 @Composable
 fun Resources(navController: NavController, userRole: String?, openDrawer: () -> Unit) {

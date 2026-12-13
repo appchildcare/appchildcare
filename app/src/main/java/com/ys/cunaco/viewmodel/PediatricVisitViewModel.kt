@@ -1,4 +1,4 @@
-package com.yas.cunaco.viewmodel
+package com.cu.cunaco.viewmodel
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -14,9 +14,9 @@ import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.yas.cunaco.model.PediatricianVisit
-import com.yas.cunaco.repository.BabyPreferencesRepository
-import com.yas.cunaco.workers.PediatricVisitNotificationWorker
+import com.cu.cunaco.model.PediatricianVisit
+import com.cu.cunaco.repository.BabyPreferencesRepository
+import com.cu.cunaco.workers.PediatricVisitNotificationWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.born.charts
+package com.cu.cunaco.ui.screens.born.charts
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -38,16 +38,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.R
-import com.yas.cunaco.model.LMS
-import com.yas.cunaco.model.LengthRange
-import com.yas.cunaco.services.GraphicWeightChartRenderer
-import com.yas.cunaco.services.PdfGeneratorUtils
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.util.LmsUtils
-import com.yas.cunaco.viewmodel.BabyDataViewModel
-import com.yas.cunaco.viewmodel.GrowthMilestonesViewModel
-import com.yas.cunaco.viewmodel.GrowthRecord
+import com.cu.cunaco.R
+import com.cu.cunaco.model.LMS
+import com.cu.cunaco.model.LengthRange
+import com.cu.cunaco.services.GraphicWeightChartRenderer
+import com.cu.cunaco.services.PdfGeneratorUtils
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.util.LmsUtils
+import com.cu.cunaco.viewmodel.BabyDataViewModel
+import com.cu.cunaco.viewmodel.GrowthMilestonesViewModel
+import com.cu.cunaco.viewmodel.GrowthRecord
 import java.util.Locale
 import kotlin.math.exp
 import kotlin.math.ln

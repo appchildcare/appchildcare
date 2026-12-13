@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.components
+package com.cu.cunaco.ui.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
-import com.yas.cunaco.R
+import com.cu.cunaco.R
 
 data class EditableField(
     val label: String,

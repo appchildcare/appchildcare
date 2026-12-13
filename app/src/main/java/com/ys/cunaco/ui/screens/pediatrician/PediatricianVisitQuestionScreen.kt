@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.pediatrician
+package com.cu.cunaco.ui.screens.pediatrician
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -40,19 +40,19 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.model.PediatricianVisit
-import com.yas.cunaco.ui.components.EditableField
-import com.yas.cunaco.ui.components.PhdGenericCardList
-import com.yas.cunaco.ui.components.PhdBoldText
-import com.yas.cunaco.ui.components.PhdEditItemDialog
-import com.yas.cunaco.ui.components.PhdErrorText
-import com.yas.cunaco.ui.components.PhdLabelText
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.ui.components.PhdNormalText
-import com.yas.cunaco.ui.components.PhdSubtitle
-import com.yas.cunaco.viewmodel.PediatricVisitViewModel
+import com.cu.cunaco.model.PediatricianVisit
+import com.cu.cunaco.ui.components.EditableField
+import com.cu.cunaco.ui.components.PhdGenericCardList
+import com.cu.cunaco.ui.components.PhdBoldText
+import com.cu.cunaco.ui.components.PhdEditItemDialog
+import com.cu.cunaco.ui.components.PhdErrorText
+import com.cu.cunaco.ui.components.PhdLabelText
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.ui.components.PhdNormalText
+import com.cu.cunaco.ui.components.PhdSubtitle
+import com.cu.cunaco.viewmodel.PediatricVisitViewModel
 import androidx.compose.ui.res.stringResource
-import com.yas.cunaco.R
+import com.cu.cunaco.R
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale

@@ -9,15 +9,15 @@ plugins {
 }
 
 android {
-    namespace = "com.yas.cunaco"
+    namespace = "com.cu.cunaco"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.yas.cunaco"
+        applicationId = "com.cu.cunaco"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "4"
+        versionCode = 5
+        versionName = "5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

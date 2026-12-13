@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.born
+package com.cu.cunaco.ui.screens.born
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.*
@@ -11,10 +11,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.yas.cunaco.R
-import com.yas.cunaco.navigation.NavRoutes
-import com.yas.cunaco.ui.components.PhdClickableCard
-import com.yas.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.R
+import com.cu.cunaco.navigation.NavRoutes
+import com.cu.cunaco.ui.components.PhdClickableCard
+import com.cu.cunaco.ui.components.PhdLayoutMenu
 
 data class MenuItemData(
     val label: Int,

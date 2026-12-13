@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.wizard.prebirth
+package com.cu.cunaco.ui.screens.wizard.prebirth
 
 import PregnancyViewModel
 import android.app.DatePickerDialog
@@ -28,14 +28,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.navigation.NavRoutes
-import com.yas.cunaco.viewmodel.BabyStatusViewModel
-import com.yas.cunaco.viewmodel.RoughDateOfBirthViewModel
-import com.yas.cunaco.viewmodel.WizardViewModel
+import com.cu.cunaco.navigation.NavRoutes
+import com.cu.cunaco.viewmodel.BabyStatusViewModel
+import com.cu.cunaco.viewmodel.RoughDateOfBirthViewModel
+import com.cu.cunaco.viewmodel.WizardViewModel
 import java.text.SimpleDateFormat
 import java.util.*
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.yas.cunaco.R
+import com.cu.cunaco.R
 
 @JvmOverloads
 @OptIn(ExperimentalMaterial3Api::class)

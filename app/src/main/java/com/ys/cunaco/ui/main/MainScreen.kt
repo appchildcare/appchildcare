@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.main
+package com.cu.cunaco.ui.main
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.Image
@@ -12,7 +12,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.yas.cunaco.navigation.NavRoutes
+import com.cu.cunaco.navigation.NavRoutes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.Alignment
@@ -22,10 +22,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.yas.cunaco.R
-import com.yas.cunaco.ui.components.PhdBoldText
-import com.yas.cunaco.viewmodel.BabyDataViewModel
-import com.yas.cunaco.viewmodel.LoginViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.ui.components.PhdBoldText
+import com.cu.cunaco.viewmodel.BabyDataViewModel
+import com.cu.cunaco.viewmodel.LoginViewModel
 
 data class NavBarItem(
     val route: String? = null,

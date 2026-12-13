@@ -1,10 +1,10 @@
-package com.yas.cunaco.navigation
+package com.cu.cunaco.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.yas.cunaco.ui.screens.waiting.WaitingDashboardScreen
+import com.cu.cunaco.ui.screens.waiting.WaitingDashboardScreen
 
 @Composable
 fun WaitingNavGraph(navController: NavHostController,  openDrawer: () -> Unit) {

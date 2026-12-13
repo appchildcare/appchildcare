@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.counters
+package com.cu.cunaco.ui.screens.counters
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -16,17 +16,17 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
-import com.yas.cunaco.R
-import com.yas.cunaco.navigation.NavRoutes.CARBON_FOOTPRINT
-import com.yas.cunaco.navigation.NavRoutes.CONTRACTION_COUNTER
-import com.yas.cunaco.navigation.NavRoutes.LACTATION_TRACKING
-import com.yas.cunaco.navigation.NavRoutes.POO_MAIN_SELECTION
-import com.yas.cunaco.navigation.NavRoutes.SLEEP_TRACKING
-import com.yas.cunaco.ui.components.PhdClickableCard
-import com.yas.cunaco.ui.components.PhdLayoutMenu
-import com.yas.cunaco.ui.components.PhdMediumText
-import com.yas.cunaco.ui.components.PhdTextBold
-import com.yas.cunaco.viewmodel.LoginViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.navigation.NavRoutes.CARBON_FOOTPRINT
+import com.cu.cunaco.navigation.NavRoutes.CONTRACTION_COUNTER
+import com.cu.cunaco.navigation.NavRoutes.LACTATION_TRACKING
+import com.cu.cunaco.navigation.NavRoutes.POO_MAIN_SELECTION
+import com.cu.cunaco.navigation.NavRoutes.SLEEP_TRACKING
+import com.cu.cunaco.ui.components.PhdClickableCard
+import com.cu.cunaco.ui.components.PhdLayoutMenu
+import com.cu.cunaco.ui.components.PhdMediumText
+import com.cu.cunaco.ui.components.PhdTextBold
+import com.cu.cunaco.viewmodel.LoginViewModel
 
 // Pastel tones — misma paleta que BabyMenuScreen
 private val cardMint = Color(0xFF9FE3D0)

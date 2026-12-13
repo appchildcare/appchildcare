@@ -1,4 +1,4 @@
-package com.yas.cunaco.workers
+package com.cu.cunaco.workers
 
 import android.Manifest
 import android.R
@@ -13,7 +13,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.work.Worker
 import androidx.work.WorkerParameters
-import com.yas.cunaco.ui.main.MainActivity
+import com.cu.cunaco.ui.main.MainActivity
 
 
 class PediatricVisitNotificationWorker(

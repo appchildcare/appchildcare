@@ -1,4 +1,4 @@
-package com.yas.cunaco.datastore
+package com.cu.cunaco.datastore
 
 import android.content.Context
 import androidx.datastore.core.DataStore

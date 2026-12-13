@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.wizard
+package com.cu.cunaco.ui.screens.wizard
 
 import BabyStatusViewModelFactory
 import android.widget.Toast
@@ -18,11 +18,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.yas.cunaco.R
-import com.yas.cunaco.navigation.NavRoutes
-import com.yas.cunaco.ui.theme.primaryTeal
-import com.yas.cunaco.ui.theme.primaryYellow
-import com.yas.cunaco.viewmodel.BabyStatusViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.navigation.NavRoutes
+import com.cu.cunaco.ui.theme.primaryTeal
+import com.cu.cunaco.ui.theme.primaryYellow
+import com.cu.cunaco.viewmodel.BabyStatusViewModel
 
 @Composable
 fun BabyStatusScreen(navController: NavHostController) {

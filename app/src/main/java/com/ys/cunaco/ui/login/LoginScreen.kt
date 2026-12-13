@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.login
+package com.cu.cunaco.ui.login
 
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -38,12 +38,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import androidx.compose.ui.platform.LocalUriHandler
-import com.yas.cunaco.R
-import com.yas.cunaco.navigation.NavRoutes
-import com.yas.cunaco.ui.theme.primaryGray
-import com.yas.cunaco.ui.theme.primaryTeal
-import com.yas.cunaco.ui.theme.secondaryCream
-import com.yas.cunaco.viewmodel.LoginViewModel
+import com.cu.cunaco.R
+import com.cu.cunaco.navigation.NavRoutes
+import com.cu.cunaco.ui.theme.primaryGray
+import com.cu.cunaco.ui.theme.primaryTeal
+import com.cu.cunaco.ui.theme.secondaryCream
+import com.cu.cunaco.viewmodel.LoginViewModel
 
 private const val TERMS_TAG = "TERMS"
 private const val PRIVACY_TAG = "PRIVACY"

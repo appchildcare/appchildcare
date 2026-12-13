@@ -1,4 +1,4 @@
-package com.yas.cunaco.ui.screens.billing
+package com.cu.cunaco.ui.screens.billing
 
 import android.app.Activity
 import android.content.Context
@@ -44,8 +44,8 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
-import com.yas.cunaco.ui.main.MainActivity
-import com.yas.cunaco.viewmodel.UserDataViewModel
+import com.cu.cunaco.ui.main.MainActivity
+import com.cu.cunaco.viewmodel.UserDataViewModel
 import kotlinx.coroutines.delay
 
 private const val TAG = "Billing"

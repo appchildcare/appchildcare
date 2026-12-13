@@ -1,11 +1,11 @@
-package com.yas.cunaco.ui.screens
+package com.cu.cunaco.ui.screens
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.yas.cunaco.ui.theme.PhdmamaTheme
+import com.cu.cunaco.ui.theme.PhdmamaTheme
 
 class ChecklistPreBirthActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
