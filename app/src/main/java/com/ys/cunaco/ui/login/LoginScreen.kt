@@ -1,21 +1,14 @@
 package com.cu.cunaco.ui.login
 
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -30,13 +23,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.google.android.gms.auth.api.signin.GoogleSignIn
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
 import androidx.compose.ui.platform.LocalUriHandler
 import com.cu.cunaco.R
 import com.cu.cunaco.navigation.NavRoutes
@@ -58,48 +59,74 @@ fun LoginScreen(
 ) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val email by loginViewModel.email.collectAsState()
-    val password by loginViewModel.password.collectAsState()
     var isGoogleLoading by remember { mutableStateOf(false) }
-    var isEmailLoading by remember { mutableStateOf(false) }
     var acceptedTerms by rememberSaveable { mutableStateOf(false) }
     var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
 
 
-    // Configure the Google Sign-In launcher
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-        try {
-            val account = task.getResult(Exception::class.java)
-            if (account != null) {
-                loginViewModel.fetchUserDetails(
-                    onSuccess = { role ->
-                        // Verificamos el rol y redirigimos
-                        val destination = if (role == "born") {
-                            NavRoutes.BORN_DASHBOARD
-                        } else {
-                            NavRoutes.WAITING_DASHBOARD
-                        }
-                        navController.navigate(destination) {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    },
-                    onSkip = {
-                        navController.navigate(NavRoutes.BABY_STATUS) {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    },
-                    onError = { errorMessage ->
-                        Toast.makeText(context, errorMessage as CharSequence, Toast.LENGTH_SHORT).show()
-                    }
-                )
+    val errorText = stringResource(R.string.login_button_error)
 
+    // Configure the Google Sign-In launcher
+    val scope = rememberCoroutineScope()
+    val webClientId = stringResource(R.string.default_web_client_id)
+
+    fun goTo(route: String) {
+        navController.navigate(route) { popUpTo(0) { inclusive = true } }
+    }
+
+    fun showError(message: String) {
+        isGoogleLoading = false
+        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+    }
+
+    fun signInWithGoogle() {
+        isGoogleLoading = true
+        scope.launch {
+            try {
+                val request = GetCredentialRequest.Builder()
+                    .addCredentialOption(GetSignInWithGoogleOption.Builder(webClientId).build())
+                    .build()
+
+                // context debe ser el de la Activity
+                val credential = CredentialManager.create(context)
+                    .getCredential(context, request)
+                    .credential
+
+                if (credential !is CustomCredential ||
+                    credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                ) {
+                    showError(errorText)
+                    return@launch
+                }
+
+                val idToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
+
+                FirebaseAuth.getInstance()
+                    .signInWithCredential(GoogleAuthProvider.getCredential(idToken, null))
+                    .addOnSuccessListener {
+                        loginViewModel.fetchUserDetails(
+                            onSuccess = { role ->
+                                goTo(
+                                    if (role == "born") NavRoutes.BORN_DASHBOARD
+                                    else NavRoutes.WAITING_DASHBOARD
+                                )
+                            },
+                            onSkip = { goTo(NavRoutes.BABY_STATUS) },
+                            onError = { showError(it.toString()) }
+                        )
+                    }
+                    .addOnFailureListener { e ->
+                        Log.e("LoginScreen", "Falló la autenticación en Firebase", e)
+                        showError(errorText)
+                    }
+            } catch (e: GetCredentialCancellationException) {
+                isGoogleLoading = false // El usuario cerró el diálogo
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("LoginScreen", "Google Sign-In falló", e)
+                showError(errorText)
             }
-        } catch (e: Exception) {
-            val msg = "Google Sign-In falló: ${e.localizedMessage ?: ""}"
-            Toast.makeText(context, msg as CharSequence, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -120,64 +147,24 @@ fun LoginScreen(
                 painter = painterResource(R.drawable.background1_sun),
                 contentScale = ContentScale.Crop
             )
+            // Keeps content clear of the system bars and keyboard
+            .safeDrawingPadding()
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-
-        ) {
+    ) {
         Image(
             painter = painterResource(id = R.drawable.mascota_juntos),
             contentDescription = "Auth image",
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp, 4.dp)
-                .height(380.dp)
+                .height(260.dp)
         )
 
         Spacer(modifier = Modifier
             .fillMaxWidth()
             .padding(12.dp))
-
-        OutlinedTextField(
-            singleLine = true,
-            value = email,
-            onValueChange = { loginViewModel.onEmailChange(it) },
-            placeholder = { Text(stringResource(R.string.login_label_email)) },
-            leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = "Email") },
-            colors = TextFieldDefaults.outlinedTextFieldColors(
-                focusedBorderColor = Color.White,
-                unfocusedBorderColor = Color.White
-            ),
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(16.dp, 4.dp)
-                .background(color = Color.White)
-                .border(
-                    BorderStroke(width = 2.dp, color = primaryGray),
-                    shape = RoundedCornerShape(50)
-                ),
-        )
-
-        OutlinedTextField(
-            singleLine = true,
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(16.dp, 4.dp)
-                .background(color = Color.White)
-                .border(
-                    BorderStroke(width = 2.dp, color = primaryGray),
-                    shape = RoundedCornerShape(50)
-                ),
-            colors = TextFieldDefaults.outlinedTextFieldColors(
-                focusedBorderColor = Color.Transparent,
-                unfocusedBorderColor = Color.Transparent
-            ),
-            value = password,
-            onValueChange = { loginViewModel.onPasswordChange(it) },
-            placeholder = { Text(stringResource(R.string.login_label_password)) },
-            leadingIcon = { Icon(imageVector = Icons.Default.Lock, contentDescription = "Password") },
-            visualTransformation = PasswordVisualTransformation()
-        )
 
         Spacer(modifier = Modifier
             .fillMaxWidth()
@@ -235,75 +222,9 @@ fun LoginScreen(
             .padding(4.dp))
 
         Button(
-            onClick = {
-                isEmailLoading = true
-                loginViewModel.onSignInWithEmailPassword(
-                    onSuccess = {
-                        loginViewModel.fetchUserDetails(
-                            onSuccess = { role ->
-                                val destination = when (role) {
-                                    "born" -> NavRoutes.BORN_DASHBOARD
-                                    "waiting" -> NavRoutes.WAITING_DASHBOARD
-                                    else -> NavRoutes.BABY_STATUS
-                                }
-                                navController.navigate(destination) {
-                                    popUpTo(0) { inclusive = true }
-                                }
-                            },
-                            onSkip = {
-                                navController.navigate(NavRoutes.BABY_STATUS) {
-                                    popUpTo(0) { inclusive = true }
-                                }
-                            },
-                            onError = { errorMessage ->
-                                isEmailLoading = false
-                                Toast.makeText(context, errorMessage as CharSequence, Toast.LENGTH_SHORT).show()
-                            }
-                        )
-                    },
-                    onError = { uiText ->
-                        isEmailLoading = false
-                        Toast.makeText(context, uiText.asString(context) as CharSequence, Toast.LENGTH_SHORT).show()
-                    }
-                )
-            },
-            modifier = modifier.fillMaxWidth().padding(16.dp, 0.dp),
-            enabled = acceptedTerms && !isEmailLoading
-        ) {
-            if (isEmailLoading) {
-                CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp))
-            } else {
-                Text(text = stringResource(R.string.login_button_login))
-            }
-        }
-
-        Spacer(modifier = Modifier
-            .fillMaxWidth()
-            .padding(4.dp))
-
-        Text(text = "O",
-            style = MaterialTheme.typography.labelLarge,
-            color = primaryGray
-        )
-
-        Spacer(modifier = Modifier
-            .fillMaxWidth()
-            .padding(4.dp))
-
-        val errorText = stringResource(R.string.login_button_error)
-        Button(
-            onClick = {
-                isGoogleLoading = true
-                try {
-                    val signInClient = loginViewModel.getGoogleSignInClient(context)
-                    launcher.launch(signInClient.signInIntent)
-                } catch (e: Exception) {
-                    isGoogleLoading = false
-                    Toast.makeText(context, errorText as CharSequence, Toast.LENGTH_SHORT).show()
-                }
-            },
+            onClick = { signInWithGoogle() },
             colors = ButtonDefaults.buttonColors(containerColor = primaryTeal),
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp, 0.dp),
             enabled = acceptedTerms && !isGoogleLoading
@@ -319,10 +240,5 @@ fun LoginScreen(
             .fillMaxWidth()
             .padding(8.dp))
 
-        TextButton(onClick = {
-            navController.navigate("register")
-        }) {
-            Text(text = stringResource(R.string.login_button_sign_up), style = MaterialTheme.typography.labelSmall)
-        }
     }
 }
