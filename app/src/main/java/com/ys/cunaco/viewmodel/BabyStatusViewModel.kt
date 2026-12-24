@@ -9,6 +9,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.google.firebase.firestore.SetOptions
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -48,22 +49,28 @@ class BabyStatusViewModel @Inject constructor() : ViewModel() {
 
     fun updateUserRole(role: String, onSuccess: () -> Unit, onError: (String) -> Unit) {
         isLoadingRoleUpdate.value = false
-        val uid = firebaseAuth.currentUser?.uid
-        if (uid != null) {
-            isLoadingRoleUpdate.value = true
-            val userRef = firestore.collection("users").document(uid)
-            userRef.update("role", role)
-                .addOnSuccessListener {
-                    isLoadingRoleUpdate.value = false
-                    onSuccess()
-                }
-                .addOnFailureListener { e ->
-                    isLoadingRoleUpdate.value = false
-                    onError(e.localizedMessage ?: "Error al actualizar rol")
-                }
-        } else {
+        val user = firebaseAuth.currentUser
+        if (user == null) {
             onError("UID de usuario no encontrado")
+            return
         }
+
+        isLoadingRoleUpdate.value = true
+
+        val data = mutableMapOf<String, Any>("role" to role)
+        user.email?.let { data["email"] = it }
+        user.displayName?.takeIf { it.isNotBlank() }?.let { data["displayName"] = it }
+
+        firestore.collection("users").document(user.uid)
+            .set(data, SetOptions.merge()) // crea el documento si no existe
+            .addOnSuccessListener {
+                isLoadingRoleUpdate.value = false
+                onSuccess()
+            }
+            .addOnFailureListener { e ->
+                isLoadingRoleUpdate.value = false
+                onError(e.localizedMessage ?: "Error al actualizar rol")
+            }
     }
 
     fun setLoadingRoleUpdate(isLoading: Boolean) {
