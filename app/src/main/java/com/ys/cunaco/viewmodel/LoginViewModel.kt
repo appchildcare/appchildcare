@@ -5,15 +5,16 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInClient
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import androidx.credentials.ClearCredentialStateRequest
+import androidx.credentials.CredentialManager
+import kotlinx.coroutines.CancellationException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.firestore.FirebaseFirestore
 import com.cu.cunaco.R
 import com.cu.cunaco.navigation.NavRoutes
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,7 +26,9 @@ import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 @HiltViewModel
-class LoginViewModel @Inject constructor(): ViewModel() {
+class LoginViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
+): ViewModel() {
     private val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
     private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
 
@@ -90,12 +93,29 @@ class LoginViewModel @Inject constructor(): ViewModel() {
     }
 
 
-    fun logout(navController: NavController, loginViewModel: LoginViewModel,  babyDataViewModel: BabyDataViewModel) {
-        FirebaseAuth.getInstance().signOut()
-        babyDataViewModel.clearUserData()
-        _userRole.value = null
-        navController.navigate(NavRoutes.LOGIN) {
-            popUpTo(0) { inclusive = true } // Clears backstack
+    fun logout(
+        navController: NavController,
+        loginViewModel: LoginViewModel,
+        babyDataViewModel: BabyDataViewModel
+    ) {
+        viewModelScope.launch {
+            FirebaseAuth.getInstance().signOut()
+
+            try {
+                CredentialManager.create(context)
+                    .clearCredentialState(ClearCredentialStateRequest())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("Logout", "No se pudo limpiar la credencial", e)
+            }
+
+            babyDataViewModel.clearUserData()
+            _userRole.value = null
+
+            navController.navigate(NavRoutes.LOGIN) {
+                popUpTo(0) { inclusive = true }
+            }
         }
     }
 
@@ -163,15 +183,6 @@ class LoginViewModel @Inject constructor(): ViewModel() {
             onError(errorValidationText)
         }
     }
-
-    fun getGoogleSignInClient(context: Context): GoogleSignInClient {
-        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(context.getString(R.string.default_web_client_id))
-            .requestEmail()
-            .build()
-        return GoogleSignIn.getClient(context, gso)
-    }
-
     fun checkUserAuthState(): Boolean {
         return firebaseAuth.currentUser != null
     }

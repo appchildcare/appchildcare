@@ -50,7 +50,11 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+
+    implementation(libs.credentials)
+    implementation(libs.credentials.play.services)
     implementation(libs.googleid)
+
     implementation(libs.firebase.firestore.ktx)
     implementation(libs.androidx.work.runtime.ktx)
     testImplementation(libs.junit)
