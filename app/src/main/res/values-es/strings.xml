@@ -425,4 +425,31 @@
     <string name="baby_status_mascot_description">Mascota</string>
     <string name="baby_status_waiting">En la dulce espera</string>
     <string name="baby_status_born">Mi bebé ya nació</string>
+
+    <plurals name="contractions_waiting_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+    <plurals name="contractions_waiting_seconds">
+        <item quantity="one">%d segundo</item>
+        <item quantity="other">%d segundos</item>
+    </plurals>
+    <string name="contractions_waiting_report_title">Reporte de Contracciones</string>
+    <string name="contractions_waiting_loading">Cargando contracciones…</string>
+    <string name="contractions_waiting_empty">No hay contracciones registradas aún.\nVuelve al contador para registrar una.</string>
+    <string name="contractions_waiting_start">Inicio</string>
+    <string name="contractions_waiting_end">Fin</string>
+    <string name="contractions_waiting_duration">Duración</string>
+    <string name="contractions_waiting_min_sec">%1$d min %2$d s</string>
+    <plurals name="contractions_waiting_frequency">
+        <item quantity="one">Frecuencia: %d contracción</item>
+        <item quantity="other">Frecuencia: %d contracciones</item>
+    </plurals>
+    <string name="contractions_waiting_counter_title">Contador de Contracciones</string>
+    <string name="contractions_waiting_image_description">Imagen del contador de contracciones</string>
+    <string name="contractions_waiting_running">Corriendo…</string>
+    <string name="contractions_waiting_stopped">Detenido</string>
+    <string name="contractions_waiting_button_start">Iniciar</string>
+    <string name="contractions_waiting_button_stop">Detener</string>
+    <string name="contractions_waiting_button_reports">Ver Reportes</string>
 </resources>

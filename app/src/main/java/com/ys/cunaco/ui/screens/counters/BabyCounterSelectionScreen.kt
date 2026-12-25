@@ -52,7 +52,7 @@ fun BabyCounterSelectionScreen(
 
     val items = if (isWaiting) {
         listOf(
-            CounterMenuItemData(R.string.counter_contractions, R.drawable.icono_vacunas, CONTRACTION_COUNTER, cardTeal)
+            CounterMenuItemData(R.string.counter_contractions, R.drawable.icono_app_contraction, CONTRACTION_COUNTER, cardTeal)
         )
     } else {
         listOf(
