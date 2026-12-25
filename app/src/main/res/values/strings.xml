@@ -427,4 +427,9 @@
     <string name="pregnancy_start_adventure">Let\'s start the adventure!</string>
     <string name="pregnancy_select_date_or_week">Select a date or week</string>
     <string name="pregnancy_save_error">Could not save pregnancy</string>
+
+    <string name="baby_status_logo_description">Application logo</string>
+    <string name="baby_status_mascot_description">Mascot</string>
+    <string name="baby_status_waiting">Expecting a baby</string>
+    <string name="baby_status_born">My baby has arrived!</string>
 </resources>

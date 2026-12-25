@@ -18,16 +18,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.compose.ui.res.stringResource
 import com.cu.cunaco.R
 import com.cu.cunaco.navigation.NavRoutes
 import com.cu.cunaco.ui.theme.primaryTeal
 import com.cu.cunaco.ui.theme.primaryYellow
 import com.cu.cunaco.viewmodel.BabyStatusViewModel
 
+
 @Composable
 fun BabyStatusScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val babyStatusViewModel: BabyStatusViewModel = viewModel(factory = BabyStatusViewModelFactory())
+    val babyStatusViewModel: BabyStatusViewModel =
+        viewModel(factory = BabyStatusViewModelFactory())
+
     var isLoadingWaiting by remember { mutableStateOf(false) }
     var isLoadingBorn by remember { mutableStateOf(false) }
 
@@ -45,7 +49,9 @@ fun BabyStatusScreen(navController: NavHostController) {
 
         Image(
             painter = painterResource(id = R.drawable.app_child_care_logo),
-            contentDescription = "Auth image",
+            contentDescription = stringResource(
+                R.string.baby_status_logo_description
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp, 4.dp)
@@ -54,7 +60,9 @@ fun BabyStatusScreen(navController: NavHostController) {
 
         Image(
             painter = painterResource(id = R.drawable.mascota_juntos),
-            contentDescription = "Auth image",
+            contentDescription = stringResource(
+                R.string.baby_status_mascot_description
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp, 4.dp)
@@ -64,21 +72,31 @@ fun BabyStatusScreen(navController: NavHostController) {
         Button(
             onClick = {
                 isLoadingWaiting = true
+
                 babyStatusViewModel.updateUserRole(
                     role = "waiting",
                     onSuccess = {
                         isLoadingWaiting = false
+
                         navController.navigate(NavRoutes.ROUGHBIRTH) {
-                            popUpTo(NavRoutes.BABY_STATUS) { inclusive = true }
+                            popUpTo(NavRoutes.BABY_STATUS) {
+                                inclusive = true
+                            }
                         }
                     },
                     onError = { errorMessage ->
                         isLoadingWaiting = false
-                        Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            context,
+                            errorMessage,
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 )
             },
-            colors = ButtonDefaults.buttonColors(containerColor = primaryTeal),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = primaryTeal
+            ),
             enabled = !isLoadingWaiting,
             modifier = Modifier
                 .fillMaxWidth()
@@ -87,28 +105,42 @@ fun BabyStatusScreen(navController: NavHostController) {
             if (isLoadingWaiting) {
                 CircularProgressIndicator()
             } else {
-                Text(text = "En la dulce espera")
+                Text(
+                    text = stringResource(
+                        R.string.baby_status_waiting
+                    )
+                )
             }
         }
 
         Button(
             onClick = {
                 isLoadingBorn = true
-//                babyStatusViewModel.updateUserRole(
-//                    role = "waiting",
-//                    onSuccess = {
-//                        isLoadingBorn = false
-//                        navController.navigate(NavRoutes.BABY_PROFILE) {
-//                            popUpTo(NavRoutes.BABY_STATUS) { inclusive = true }
-//                        }
-//                    },
-//                    onError = { errorMessage ->
-//                        isLoadingBorn = false
-//                        Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show()
-//                    }
-//                )
+
+                babyStatusViewModel.updateUserRole(
+                    role = "waiting",
+                    onSuccess = {
+                        isLoadingBorn = false
+
+                        navController.navigate(NavRoutes.BABY_PROFILE) {
+                            popUpTo(NavRoutes.BABY_STATUS) {
+                                inclusive = true
+                            }
+                        }
+                    },
+                    onError = { errorMessage ->
+                        isLoadingBorn = false
+                        Toast.makeText(
+                            context,
+                            errorMessage,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
             },
-            colors = ButtonDefaults.buttonColors(containerColor = primaryYellow),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = primaryYellow
+            ),
             enabled = !isLoadingBorn,
             modifier = Modifier
                 .fillMaxWidth()
@@ -117,8 +149,13 @@ fun BabyStatusScreen(navController: NavHostController) {
             if (isLoadingBorn) {
                 CircularProgressIndicator()
             } else {
-                Text(text = "Mi bebé ya nació")
+                Text(
+                    text = stringResource(
+                        R.string.baby_status_born
+                    )
+                )
             }
         }
     }
 }
+
