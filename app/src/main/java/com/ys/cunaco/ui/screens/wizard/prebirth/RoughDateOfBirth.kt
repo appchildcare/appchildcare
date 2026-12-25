@@ -28,20 +28,28 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.compose.ui.res.stringResource
 import com.cu.cunaco.R
 import com.cu.cunaco.navigation.NavRoutes
 import com.cu.cunaco.viewmodel.*
 import java.text.SimpleDateFormat
+import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
+
 private fun parseIsoDate(value: String?): Date? = value?.let {
-    runCatching { SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(it) }.getOrNull()
+    runCatching {
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(it)
+    }.getOrNull()
 }
 
 private fun formatDate(date: Date): String =
-    SimpleDateFormat("dd MMMM yyyy", Locale("es", "ES")).format(date)
+    DateFormat.getDateInstance(
+        DateFormat.LONG,
+        Locale.getDefault()
+    ).format(date)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,7 +61,9 @@ fun RoughDateOfBirthScreen(
     val context = LocalContext.current
     val wizardViewModel: WizardViewModel = hiltViewModel()
     val pregnancyViewModel: PregnancyViewModel = viewModel()
+
     val calendar = remember { Calendar.getInstance() }
+
     var selectedDate by remember { mutableStateOf(calendar.time) }
     var selectedWeek by remember { mutableStateOf("1") }
     var useEco by remember { mutableStateOf(false) }
@@ -61,7 +71,8 @@ fun RoughDateOfBirthScreen(
     var isLoading by remember { mutableStateOf(false) }
 
     val dueDate = parseIsoDate(
-        if (useEco) viewModel.calculatedWeekDate else viewModel.calculatedDate
+        if (useEco) viewModel.calculatedWeekDate
+        else viewModel.calculatedDate
     )
 
     fun showError(message: String) {
@@ -70,7 +81,9 @@ fun RoughDateOfBirthScreen(
     }
 
     fun save() {
-        val due = dueDate ?: return showError("Selecciona una fecha o semana")
+        val due = dueDate ?: return showError(
+            context.getString(R.string.pregnancy_select_date_or_week)
+        )
 
         val lastPeriod = if (useEco) {
             Calendar.getInstance().apply {
@@ -82,6 +95,7 @@ fun RoughDateOfBirthScreen(
         }
 
         isLoading = true
+
         babyStatusViewModel.updateUserRole(
             role = "waiting",
             onSuccess = {
@@ -92,11 +106,18 @@ fun RoughDateOfBirthScreen(
                     onSuccess = {
                         isLoading = false
                         wizardViewModel.setWizardFinished(true)
+
                         navController.navigate(NavRoutes.WAITING_DASHBOARD) {
-                            popUpTo(0) { inclusive = true }
+                            popUpTo(0) {
+                                inclusive = true
+                            }
                         }
                     },
-                    onError = { showError("No se pudo guardar el embarazo") }
+                    onError = {
+                        showError(
+                            context.getString(R.string.pregnancy_save_error)
+                        )
+                    }
                 )
             },
             onError = { showError(it.toString()) }
@@ -113,9 +134,12 @@ fun RoughDateOfBirthScreen(
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
+
         Image(
             painter = painterResource(R.drawable.app_child_care_logo),
-            contentDescription = "Logo image",
+            contentDescription = stringResource(
+                R.string.pregnancy_logo_image_description
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 32.dp, vertical = 8.dp)
@@ -125,7 +149,7 @@ fun RoughDateOfBirthScreen(
         Spacer(Modifier.height(16.dp))
 
         Text(
-            text = "Calcular fecha de parto",
+            text = stringResource(R.string.pregnancy_calculate_due_date),
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF2D2D2D)
@@ -141,13 +165,20 @@ fun RoughDateOfBirthScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Ingresa tu fecha aproximada de última menstruación:",
-                style = MaterialTheme.typography.bodyMedium.copy(color = Color(0xFF5D5D5D)),
+                text = stringResource(
+                    R.string.pregnancy_last_menstruation_date_prompt
+                ),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = Color(0xFF5D5D5D)
+                ),
                 modifier = Modifier.weight(1f)
             )
+
             Image(
                 painter = painterResource(R.drawable.mascota_thinking),
-                contentDescription = "Mascota",
+                contentDescription = stringResource(
+                    R.string.pregnancy_mascot_description
+                ),
                 modifier = Modifier
                     .size(140.dp)
                     .padding(start = 1.dp)
@@ -177,7 +208,9 @@ fun RoughDateOfBirthScreen(
                 .fillMaxWidth()
                 .height(56.dp),
             shape = RoundedCornerShape(28.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Transparent
+            ),
             contentPadding = PaddingValues(0.dp)
         ) {
             Box(
@@ -185,16 +218,33 @@ fun RoughDateOfBirthScreen(
                     .fillMaxSize()
                     .background(
                         brush = Brush.horizontalGradient(
-                            listOf(Color(0xFFFF9A3D), Color(0xFFFF4E50))
+                            listOf(
+                                Color(0xFFFF9A3D),
+                                Color(0xFFFF4E50)
+                            )
                         ),
                         shape = RoundedCornerShape(28.dp)
                     ),
                 contentAlignment = Alignment.Center
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.DateRange, "Abrir calendario", tint = Color.White)
+                    Icon(
+                        Icons.Default.DateRange,
+                        contentDescription = stringResource(
+                            R.string.pregnancy_open_calendar
+                        ),
+                        tint = Color.White
+                    )
+
                     Spacer(Modifier.width(8.dp))
-                    Text("Seleccionar Fecha", color = Color.White, fontWeight = FontWeight.SemiBold)
+
+                    Text(
+                        text = stringResource(
+                            R.string.pregnancy_select_date
+                        ),
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
         }
@@ -202,8 +252,13 @@ fun RoughDateOfBirthScreen(
         Spacer(Modifier.height(12.dp))
 
         Text(
-            text = "Fecha seleccionada: ${formatDate(selectedDate)}",
-            style = MaterialTheme.typography.bodyMedium.copy(color = Color(0xFF5D5D5D))
+            text = stringResource(
+                R.string.pregnancy_selected_date,
+                formatDate(selectedDate)
+            ),
+            style = MaterialTheme.typography.bodyMedium.copy(
+                color = Color(0xFF5D5D5D)
+            )
         )
 
         Spacer(Modifier.height(12.dp))
@@ -212,12 +267,19 @@ fun RoughDateOfBirthScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.8f))
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White.copy(alpha = 0.8f)
+            )
         ) {
             Column(Modifier.padding(16.dp)) {
+
                 Text(
-                    text = "O ingresa semana según eco:",
-                    style = MaterialTheme.typography.bodyMedium.copy(color = Color(0xFF5D5D5D))
+                    text = stringResource(
+                        R.string.pregnancy_enter_ultrasound_week
+                    ),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = Color(0xFF5D5D5D)
+                    )
                 )
 
                 Spacer(Modifier.height(12.dp))
@@ -231,7 +293,9 @@ fun RoughDateOfBirthScreen(
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = {
-                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                            ExposedDropdownMenuDefaults.TrailingIcon(
+                                expanded = expanded
+                            )
                         },
                         modifier = Modifier
                             .menuAnchor()
@@ -271,23 +335,35 @@ fun RoughDateOfBirthScreen(
                 .padding(vertical = 8.dp)
         ) {
             Text(
-                text = "Fecha aproximada de parto:",
+                text = stringResource(
+                    R.string.pregnancy_approximate_due_date
+                ),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF2D2D2D)
                 )
             )
+
             if (useEco) {
                 Text(
-                    text = "Semana seleccionada: $selectedWeek",
-                    style = MaterialTheme.typography.bodyMedium.copy(color = Color(0xFF5D5D5D))
+                    text = stringResource(
+                        R.string.pregnancy_selected_week,
+                        selectedWeek
+                    ),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = Color(0xFF5D5D5D)
+                    )
                 )
             }
+
             dueDate?.let {
                 Spacer(Modifier.height(4.dp))
+
                 Text(
                     text = formatDate(it),
-                    style = MaterialTheme.typography.bodyMedium.copy(color = Color(0xFF5D5D5D))
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = Color(0xFF5D5D5D)
+                    )
                 )
             }
         }
@@ -301,13 +377,20 @@ fun RoughDateOfBirthScreen(
                 .fillMaxWidth()
                 .height(56.dp),
             shape = RoundedCornerShape(28.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF4CAF50)
+            )
         ) {
             if (isLoading) {
-                CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp))
+                CircularProgressIndicator(
+                    color = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
             } else {
                 Text(
-                    text = "Iniciemos la aventura!",
+                    text = stringResource(
+                        R.string.pregnancy_start_adventure
+                    ),
                     color = Color.White,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp

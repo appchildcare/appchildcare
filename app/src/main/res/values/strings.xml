@@ -413,4 +413,18 @@
 
     <string name="nap_counter_running">Nap in progress</string>
     <string name="contraction_counter_running">Contraction in progress</string>
+
+    <string name="pregnancy_logo_image_description">Application logo</string>
+    <string name="pregnancy_mascot_description">Mascot</string>
+    <string name="pregnancy_calculate_due_date">Calculate due date</string>
+    <string name="pregnancy_last_menstruation_date_prompt">Enter your approximate last menstrual period date:</string>
+    <string name="pregnancy_open_calendar">Open calendar</string>
+    <string name="pregnancy_select_date">Select date</string>
+    <string name="pregnancy_selected_date">Selected date: %1$s</string>
+    <string name="pregnancy_enter_ultrasound_week">Or enter the week according to ultrasound:</string>
+    <string name="pregnancy_approximate_due_date">Approximate due date:</string>
+    <string name="pregnancy_selected_week">Selected week: %1$s</string>
+    <string name="pregnancy_start_adventure">Let\'s start the adventure!</string>
+    <string name="pregnancy_select_date_or_week">Select a date or week</string>
+    <string name="pregnancy_save_error">Could not save pregnancy</string>
 </resources>
