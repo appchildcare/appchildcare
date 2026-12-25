@@ -406,4 +406,18 @@
 
     <string name="nap_counter_running">Siesta en curso</string>
     <string name="contraction_counter_running">Contracción en curso</string>
+
+    <string name="pregnancy_logo_image_description">Logo de la aplicación</string>
+    <string name="pregnancy_mascot_description">Mascota</string>
+    <string name="pregnancy_calculate_due_date">Calcular fecha de parto</string>
+    <string name="pregnancy_last_menstruation_date_prompt">Ingresa tu fecha aproximada de última menstruación:</string>
+    <string name="pregnancy_open_calendar">Abrir calendario</string>
+    <string name="pregnancy_select_date">Seleccionar fecha</string>
+    <string name="pregnancy_selected_date">Fecha seleccionada: %1$s</string>
+    <string name="pregnancy_enter_ultrasound_week">O ingresa semana según ecografía:</string>
+    <string name="pregnancy_approximate_due_date">Fecha aproximada de parto:</string>
+    <string name="pregnancy_selected_week">Semana seleccionada: %1$s</string>
+    <string name="pregnancy_start_adventure">¡Iniciemos la aventura!</string>
+    <string name="pregnancy_select_date_or_week">Selecciona una fecha o semana</string>
+    <string name="pregnancy_save_error">No se pudo guardar el embarazo</string>
 </resources>

@@ -20,29 +20,31 @@ class PregnancyViewModel /* @Inject constructor() */ : ViewModel() {
     fun savePregnancyTracker(
         birthProximateDate: Date,
         ecoWeeks: Int,
-        lastMenstruationDate: Date
+        lastMenstruationDate: Date,
+        onSuccess: () -> Unit = {},
+        onError: (Exception) -> Unit = {}
     ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val currentUser = firebaseAuth.currentUser
-            currentUser?.let {
-                val pregnancyTracker = hashMapOf(
-                    "birthProximateDate" to birthProximateDate,
-                    "ecoWeeks" to ecoWeeks,
-                    "lastMenstruationDate" to lastMenstruationDate,
-                    "userUid" to currentUser.uid
-                )
+        val uid = firebaseAuth.currentUser?.uid
+            ?: return onError(IllegalStateException("No hay sesión activa"))
 
-                firestore.collection("pregnancy_tracking")
-                    .document(it.uid)
-                    .set(pregnancyTracker, SetOptions.merge())
-                    .addOnSuccessListener {
-                        Log.d("SUCCESS SAVED", "pregnancyTracker saved $pregnancyTracker")
-                    }
-                    .addOnFailureListener { e ->
-                        Log.e("ERROR PREGNANCY", "detail $e")
-                    }
+        val data = hashMapOf(
+            "birthProximateDate" to birthProximateDate,
+            "ecoWeeks" to ecoWeeks,
+            "lastMenstruationDate" to lastMenstruationDate,
+            "userUid" to uid
+        )
+
+        firestore.collection("pregnancy_tracking")
+            .document(uid)
+            .set(data, SetOptions.merge())
+            .addOnSuccessListener {
+                Log.d("SUCCESS SAVED", "pregnancyTracker saved $data")
+                onSuccess()
             }
-        }
+            .addOnFailureListener { e ->
+                Log.e("ERROR PREGNANCY", "detail $e")
+                onError(e)
+            }
     }
 
     fun fetchPregnancyTracking() {
