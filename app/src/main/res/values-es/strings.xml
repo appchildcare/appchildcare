@@ -420,4 +420,9 @@
     <string name="pregnancy_start_adventure">¡Iniciemos la aventura!</string>
     <string name="pregnancy_select_date_or_week">Selecciona una fecha o semana</string>
     <string name="pregnancy_save_error">No se pudo guardar el embarazo</string>
+
+    <string name="baby_status_logo_description">Logo de la aplicación</string>
+    <string name="baby_status_mascot_description">Mascota</string>
+    <string name="baby_status_waiting">En la dulce espera</string>
+    <string name="baby_status_born">Mi bebé ya nació</string>
 </resources>
