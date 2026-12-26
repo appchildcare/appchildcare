@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -26,28 +27,44 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
-import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
-import androidx.compose.ui.platform.LocalUriHandler
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import com.cu.cunaco.R
 import com.cu.cunaco.navigation.NavRoutes
 import com.cu.cunaco.ui.theme.primaryGray
 import com.cu.cunaco.ui.theme.primaryTeal
 import com.cu.cunaco.ui.theme.secondaryCream
 import com.cu.cunaco.viewmodel.LoginViewModel
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.launch
 
 private const val TERMS_TAG = "TERMS"
 private const val PRIVACY_TAG = "PRIVACY"
+private const val LOG_TAG = "LoginScreen"
+
+// Deja un rastro en Logcat y en los registros de Crashlytics
+private fun logStep(message: String) {
+    Log.d(LOG_TAG, message)
+    FirebaseCrashlytics.getInstance().log(message)
+}
+
+// Envía el error a Crashlytics como no fatal
+private fun reportError(message: String, e: Exception) {
+    Log.e(LOG_TAG, message, e)
+    FirebaseCrashlytics.getInstance().apply {
+        log("$message: ${e.javaClass.simpleName}: ${e.message}")
+        recordException(e)
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,24 +80,25 @@ fun LoginScreen(
     var acceptedTerms by rememberSaveable { mutableStateOf(false) }
     var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
 
-
     val errorText = stringResource(R.string.login_button_error)
 
-    // Configure the Google Sign-In launcher
+    // Configure Google Sign-In with Credential Manager
     val scope = rememberCoroutineScope()
     val webClientId = stringResource(R.string.default_web_client_id)
 
     fun goTo(route: String) {
+        logStep("Login: navegando a $route")
         navController.navigate(route) { popUpTo(0) { inclusive = true } }
     }
 
     fun showError(message: String) {
         isGoogleLoading = false
-        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
     }
 
     fun signInWithGoogle() {
         isGoogleLoading = true
+        logStep("Login 1: solicitando credencial")
         scope.launch {
             try {
                 val request = GetCredentialRequest.Builder()
@@ -92,9 +110,15 @@ fun LoginScreen(
                     .getCredential(context, request)
                     .credential
 
+                logStep("Login 2: credencial recibida")
+
                 if (credential !is CustomCredential ||
                     credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
                 ) {
+                    reportError(
+                        "Login: tipo de credencial inesperado",
+                        Exception("Tipo de credencial inesperado: ${credential.type}")
+                    )
                     showError(errorText)
                     return@launch
                 }
@@ -104,28 +128,41 @@ fun LoginScreen(
                 FirebaseAuth.getInstance()
                     .signInWithCredential(GoogleAuthProvider.getCredential(idToken, null))
                     .addOnSuccessListener {
+                        logStep("Login 3: Firebase Auth correcto")
                         loginViewModel.fetchUserDetails(
                             onSuccess = { role ->
+                                logStep("Login 4: onSuccess, role=$role")
                                 goTo(
                                     if (role == "born") NavRoutes.BORN_DASHBOARD
                                     else NavRoutes.WAITING_DASHBOARD
                                 )
                             },
-                            onSkip = { goTo(NavRoutes.BABY_STATUS) },
-                            onError = { showError(it.toString()) }
+                            onSkip = {
+                                logStep("Login 4: onSkip")
+                                goTo(NavRoutes.BABY_STATUS)
+                            },
+                            onError = { message ->
+                                reportError(
+                                    "Login: fetchUserDetails falló",
+                                    Exception("fetchUserDetails: $message")
+                                )
+                                showError(message)
+                            }
                         )
                     }
                     .addOnFailureListener { e ->
-                        Log.e("LoginScreen", "Falló la autenticación en Firebase", e)
-                        showError(errorText)
+                        reportError("Login: falló Firebase Auth", e)
+                        showError("$errorText (${e.javaClass.simpleName})")
                     }
             } catch (e: GetCredentialCancellationException) {
-                isGoogleLoading = false // El usuario cerró el diálogo
+                // También se registra: no siempre significa que el usuario cerró el diálogo
+                reportError("Login: credencial cancelada", e)
+                showError("Inicio cancelado: ${e.errorMessage ?: e.type}")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.e("LoginScreen", "Google Sign-In falló", e)
-                showError(errorText)
+                reportError("Login: falló Google Sign-In", e)
+                showError("$errorText (${e.javaClass.simpleName})")
             }
         }
     }
@@ -239,6 +276,5 @@ fun LoginScreen(
         Spacer(modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp))
-
     }
 }
