@@ -24,7 +24,9 @@ import com.cu.cunaco.navigation.NavRoutes
 import com.cu.cunaco.ui.theme.primaryTeal
 import com.cu.cunaco.ui.theme.primaryYellow
 import com.cu.cunaco.viewmodel.BabyStatusViewModel
+import com.ys.cunaco.util.CrashLogger
 
+private const val SCREEN = "BabyStatusScreen"
 
 @Composable
 fun BabyStatusScreen(navController: NavHostController) {
@@ -72,12 +74,12 @@ fun BabyStatusScreen(navController: NavHostController) {
         Button(
             onClick = {
                 isLoadingWaiting = true
-
+                CrashLogger.log(SCREEN, "BabyStatus: guardando role (botón waiting)")
                 babyStatusViewModel.updateUserRole(
                     role = "waiting",
                     onSuccess = {
                         isLoadingWaiting = false
-
+                        CrashLogger.log(SCREEN, "BabyStatus: Navegando a ROUGHBIRTH")
                         navController.navigate(NavRoutes.ROUGHBIRTH) {
                             popUpTo(NavRoutes.BABY_STATUS) {
                                 inclusive = true
@@ -86,6 +88,9 @@ fun BabyStatusScreen(navController: NavHostController) {
                     },
                     onError = { errorMessage ->
                         isLoadingWaiting = false
+                        CrashLogger.error(
+                            SCREEN, Exception("BabyStatus:: Role Born: $errorMessage"),
+                            "BabyStatus:: Error en actualizar usuario con role")
                         Toast.makeText(
                             context,
                             errorMessage,
@@ -116,12 +121,13 @@ fun BabyStatusScreen(navController: NavHostController) {
         Button(
             onClick = {
                 isLoadingBorn = true
-
+                CrashLogger.log(SCREEN, "BabyStatus: Guardando role (botón born)")
                 babyStatusViewModel.updateUserRole(
                     role = "waiting",
                     onSuccess = {
                         isLoadingBorn = false
-
+                        CrashLogger.log(SCREEN, "BabyStatus: Guardando role (botón" +
+                                "mi bebé ha nacido)")
                         navController.navigate(NavRoutes.BABY_PROFILE) {
                             popUpTo(NavRoutes.BABY_STATUS) {
                                 inclusive = true
@@ -130,6 +136,9 @@ fun BabyStatusScreen(navController: NavHostController) {
                     },
                     onError = { errorMessage ->
                         isLoadingBorn = false
+                        CrashLogger.error(
+                            SCREEN, Exception("Role Born: $errorMessage"),
+                            "BabyStatus: Error en actualizar usuario con role")
                         Toast.makeText(
                             context,
                             errorMessage,
